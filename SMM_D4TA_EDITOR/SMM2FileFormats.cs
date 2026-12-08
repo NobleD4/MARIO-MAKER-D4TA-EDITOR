@@ -30,6 +30,12 @@ namespace SMM_D4TA_EDITOR
             0x7D8F5D68, 0x517CBED1, 0x1FCDDF0D, 0x77A58C94
         };
 
+        //FILE BODY
+        public const short MainArea_Offset = 0x200;
+        public const int SubArea_Offset = 0x2E0E0;
+        public const int AreaSize_Offset = 188128;
+
+        //COURSE METADATA
         public const byte StartY_Offset = 0x0;
         public const byte GoalY_Offset = 0x1;
         public const byte GoalX_Offset = 0x2;
@@ -58,7 +64,11 @@ namespace SMM_D4TA_EDITOR
         public const byte SMM2GameVersionOffset = 0x14;
         public const byte SMM2GameVersionSize = 4;
 
-        public const byte SMM2ManagementFlagsOffset = 0x18; //Clear check, uploaded, removed, etc. Stored as BITS
+        //STORED AS BITS
+        //0 = Quest courses thing, 1 = Clear check, 2 = Unknown, 3 = Quest/Yamamura courses thing,
+        //4 = Removed, 5 = Clear condition amount, 6 = Has chosen sub area orientation
+        //7+ = Unknown
+        public const byte SMM2ManagementFlagsOffset = 0x18;
         public const byte SMM2ManagementFlagsSize = 4;
 
         public const byte SMM2ClearCheckAttemptsOffset = 0x1C;
@@ -84,6 +94,39 @@ namespace SMM_D4TA_EDITOR
 
         public const short SMM2CourseDescriptionOffset = 0x136;
         public const byte SMM2CourseDescriptionSize = 150;
+
+        //COURSE AREA
+        public const byte Theme_Offset = 0x0;
+        public const byte Scroll_Offset = 0x1;
+        public const byte BoundaryFlags_Offset = 0x2; //0 = Built Above Line, 1 = Built Under Line
+        public const byte IsVerticalCourse_Offset = 0x3;
+        public const byte EndLiquidHeight_Offset = 0x4;
+        public const byte LiquidMode_Offset = 0x5; //0 = Static, 1 = Rising or Falling, 2 = Rising and Falling
+        public const byte LiquidSpeed_Offset = 0x6; //0 = None, 1 = Slow, 2 = Medium, 3 = Fast
+        public const byte StartLiquidHeight_Offset = 0x7;
+        public const byte RightBoundary_Offset = 0x8;
+        public const byte TopBoundary_Offset = 0xC;
+        public const byte LeftBoundary_Offset = 0x10;
+        public const byte BottomBoundary_Offset = 0x14;
+        public const byte Boundaries_Size = 4; //Applies to Right, Top, Left and Bottom boundaries
+        public const byte IsNightTime_Offset = 0x18; //0 or 1, and for some reason has 4 bytes as size
+        public const byte ObjectCount_Offset = 0x1C;
+        public const byte SFXCount_Offset = 0x20;
+        public const byte SnakeBlockCount_Offset = 0x24;
+        public const byte ClearPipeCount_Offset = 0x28;
+        public const byte PiranhaCreeperCount_Offset = 0x2C;
+        public const byte ExclamationBlockCount_Offset = 0x30;
+        public const byte TrackBlockCount_Offset = 0x34;
+        //0x38 is reserved
+        public const byte GroundCount_Offset = 0x3C;
+        public const byte TrackCount_Offset = 0x40;
+        public const byte IcicleCount_Offset = 0x44;
+        public const byte FourBytes_Size = 4; //Applies to everything above
+
+        public const byte CourseItems_Offset = 0x48;
+        public const int CourseItems_Size = 0x14500; //0x20 * 2600
+        public const int CourseSFX_Offset = 0x14584;
+        public const ushort CourseSFX_Size = 0x4B0; //0x4 * 300
 
         static public void DecryptSMM2Course(ref byte[] fileBytes)
         {
@@ -533,11 +576,12 @@ namespace SMM_D4TA_EDITOR
             ref NumericUpDown CourseTimer,
             ref NumericUpDown CourseDateYear, ref NumericUpDown CourseDateMonth, ref NumericUpDown CourseDateDay,
             ref NumericUpDown CourseDateHour, ref NumericUpDown CourseDateMinute,
+            ref NumericUpDown CourseUpdatePhysics,
             ref NumericUpDown ClearCheckAttempts,
             ref NumericUpDown ClearCheckTime,
             ref TextBox CourseIDsuffix1, ref TextBox CourseIDsuffix2, ref TextBox CourseIDsuffix3,
             ref ComboBox GameVersionClearCheck,
-            ref ComboBox CourseStyleSettings,
+            ref TextBox CourseStyleSettings,
             ref TextBox CourseName,
             ref TextBox CourseDescription
         )
@@ -582,14 +626,7 @@ namespace SMM_D4TA_EDITOR
 
             byte[] CourseStyleBytes = new byte[SMM2GameStyleSize];
             Array.Copy(tmpfileBytes, SMM2GameStyleOffset, CourseStyleBytes, 0, SMM2GameStyleSize);
-            string CourseStyle = Encoding.ASCII.GetString(CourseStyleBytes);
-
-            if (CourseStyle == "M1") CourseStyleSettings.SelectedIndex = 0;
-            else if (CourseStyle == "M3") CourseStyleSettings.SelectedIndex = 1;
-            else if (CourseStyle == "MW") CourseStyleSettings.SelectedIndex = 2;
-            else if (CourseStyle == "WU") CourseStyleSettings.SelectedIndex = 3;
-            else if (CourseStyle == "3W") CourseStyleSettings.SelectedIndex = 4;
-            else CourseStyle = "M1";
+            CourseStyleSettings.Text = Encoding.ASCII.GetString(CourseStyleBytes);
 
             char[] charArray;
 
@@ -604,9 +641,40 @@ namespace SMM_D4TA_EDITOR
             CourseDescription.Text = new string(charArray);
         }
 
-        static public void WriteSMM2Course(ref byte[] tmpfileBytes)
+        static public void WriteSMM2Course(ref byte[] tmpfileBytes,
+            ref NumericUpDown CourseTimer,
+            ref NumericUpDown CourseDateYear, ref NumericUpDown CourseDateMonth, ref NumericUpDown CourseDateDay,
+            ref NumericUpDown CourseDateHour, ref NumericUpDown CourseDateMinute,
+            ref NumericUpDown CourseUpdatePhysics
+        )
         {
+            ushort NewCourseDateYear = (ushort)CourseDateYear.Value;
+            tmpfileBytes[SMM2CourseYearOffset] = (byte)(NewCourseDateYear >> 8);
+            tmpfileBytes[SMM2CourseYearOffset + SMM2CourseYearSize - 1] = (byte)(NewCourseDateYear & 0xFF);
 
+            tmpfileBytes[SMM2CourseMonthOffset] = (byte)CourseDateMonth.Value;
+            tmpfileBytes[SMM2CourseDayOffset] = (byte)CourseDateDay.Value;
+            tmpfileBytes[SMM2CourseHourOffset] = (byte)CourseDateHour.Value;
+            tmpfileBytes[SMM2CourseMinutetOffset] = (byte)CourseDateMinute.Value;
+
+            ushort NewCourseTimer = (ushort)CourseTimer.Value;
+            tmpfileBytes[SMM2CourseTimerOffset] = (byte)(NewCourseTimer >> 8);
+            tmpfileBytes[SMM2CourseTimerOffset + SMM2CourseTimerSize - 1] = (byte)(NewCourseTimer & 0xFF);
+        }
+
+        public static string ConvertMillisecondsToMinutes(string milliseconds)
+        {
+            if (milliseconds == null || !milliseconds.All(char.IsDigit))
+            {
+                return "--:--.---";
+            }
+            else
+            {
+                TimeSpan t = TimeSpan.FromMilliseconds(Convert.ToInt32(milliseconds));
+                string answer = string.Format("{0:D2}:{1:D2}:{2:D3}", (t.Hours * 60) + t.Minutes, t.Seconds, t.Milliseconds);
+
+                return answer;
+            }
         }
     }
 }

@@ -68,12 +68,12 @@
             this.DataGridView_LevelResults.Name = "DataGridView_LevelResults";
             this.DataGridView_LevelResults.ReadOnly = true;
             this.DataGridView_LevelResults.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DataGridView_LevelResults.Size = new System.Drawing.Size(500, 186);
+            this.DataGridView_LevelResults.Size = new System.Drawing.Size(610, 286);
             this.DataGridView_LevelResults.TabIndex = 11;
             // 
             // PICTURE_thumbnail0
             // 
-            this.PICTURE_thumbnail0.Location = new System.Drawing.Point(84, 299);
+            this.PICTURE_thumbnail0.Location = new System.Drawing.Point(194, 399);
             this.PICTURE_thumbnail0.Name = "PICTURE_thumbnail0";
             this.PICTURE_thumbnail0.Size = new System.Drawing.Size(428, 50);
             this.PICTURE_thumbnail0.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -82,7 +82,7 @@
             // 
             // PICTURE_thumbnail1
             // 
-            this.PICTURE_thumbnail1.Location = new System.Drawing.Point(12, 299);
+            this.PICTURE_thumbnail1.Location = new System.Drawing.Point(12, 399);
             this.PICTURE_thumbnail1.Name = "PICTURE_thumbnail1";
             this.PICTURE_thumbnail1.Size = new System.Drawing.Size(70, 50);
             this.PICTURE_thumbnail1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -105,6 +105,7 @@
             this.ComboBox_ServerSearch.Name = "ComboBox_ServerSearch";
             this.ComboBox_ServerSearch.Size = new System.Drawing.Size(121, 21);
             this.ComboBox_ServerSearch.TabIndex = 0;
+            this.ComboBox_ServerSearch.SelectedIndexChanged += new System.EventHandler(this.ComboBox_ServerSearch_SelectedIndexChanged);
             // 
             // BUTTON_Search
             // 
@@ -247,7 +248,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(524, 361);
+            this.ClientSize = new System.Drawing.Size(634, 461);
             this.Controls.Add(this.BUTTON_CopyID);
             this.Controls.Add(this.LABEL_IsMiiAPIWorking);
             this.Controls.Add(this.CHECK_DownloadMii);

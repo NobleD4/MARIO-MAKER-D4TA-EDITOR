@@ -84,10 +84,6 @@ namespace SMM_D4TA_EDITOR
             ref NumericUpDown ClearCheckNum
         )
         {
-            //Set file path and read data
-            //currentFilePath = OpenFileDialog_cdtFile.FileName;
-            //tmpfileBytes = File.ReadAllBytes(currentFilePath);
-
             //Extract date year bytes (from offset 0x10 to 0x11)
             int CourseDateYearBytesLength = CourseDateYearEndOffset - CourseDateYearStartOffset + 1;
             byte[] CourseDateYearBytes = new byte[CourseDateYearBytesLength];
@@ -142,12 +138,6 @@ namespace SMM_D4TA_EDITOR
             Array.Copy(tmpfileBytes, CourseStyleStartOffset, CourseStyleBytes, 0, CourseStyleBytesLength);
             CourseStyleSettings.Text = Encoding.ASCII.GetString(CourseStyleBytes);
 
-            //if (CourseStyle == "M1") CourseStyleSettings.SelectedIndex = 0;
-            //else if (CourseStyle == "M3") CourseStyleSettings.SelectedIndex = 1;
-            //else if (CourseStyle == "MW") CourseStyleSettings.SelectedIndex = 2;
-            //else if (CourseStyle == "WU") CourseStyleSettings.SelectedIndex = 3;
-            //else CourseStyle = "M1";
-
             //Extract course theme setting byte (offset 0x6D)
             CourseTheme.Value = ExctractBytesFromOffset(tmpfileBytes, CourseThemeOffset);
 
@@ -179,6 +169,7 @@ namespace SMM_D4TA_EDITOR
 
             //May 8th 2026: I completely re-wrote the creator bytes extraction, but the previous comments are still funny
             //Aug 8th 2026: I would like to know the exact date from those previous comments, I'm like ??? right now
+            //October 10th 2026: Hopefully that "+1" is already fixed, I actually don't remember what the issue was back then
             byte[] CourseCreatorBytes = new byte[20];
             Array.Copy(tmpfileBytes, CourseCreatorStartOffset, CourseCreatorBytes, 0, CourseCreatorBytes.Length);
             char[] charCreatorArray = Encoding.Unicode.GetString(CourseCreatorBytes).TrimEnd('\0').ToArray();
@@ -240,26 +231,9 @@ namespace SMM_D4TA_EDITOR
             ClearCheckNum.Value = ExctractBytesFromOffset(tmpfileBytes, ClearCheckOffset);
 
             OfficialCourse.Value = ExctractBytesFromOffset(tmpfileBytes, OfficialCourseStatusOffset);
-            //if (tmpfileBytes[OfficialCourseStatusOffset] == 1) OfficialCourse.SelectedIndex = 1;
-            //else if (tmpfileBytes[OfficialCourseStatusOffset] == 2) OfficialCourse.SelectedIndex = 2;
-            //else if (tmpfileBytes[OfficialCourseStatusOffset] == 3) OfficialCourse.SelectedIndex = 3;
-            //else if (tmpfileBytes[OfficialCourseStatusOffset] == 4) OfficialCourse.SelectedIndex = 4;
-            //else if (tmpfileBytes[OfficialCourseStatusOffset] == 5) OfficialCourse.SelectedIndex = 5;
-            //else if (tmpfileBytes[OfficialCourseStatusOffset] == 6) OfficialCourse.SelectedIndex = 6;
-            //else if (tmpfileBytes[OfficialCourseStatusOffset] == 7) OfficialCourse.SelectedIndex = 7;
-            //else if (tmpfileBytes[OfficialCourseStatusOffset] == 8) OfficialCourse.SelectedIndex = 8;
-            //else if (tmpfileBytes[OfficialCourseStatusOffset] == 0x1D) OfficialCourse.SelectedIndex = 9; //(0x1D = 29)
-            //else OfficialCourse.SelectedIndex = 0;
-
             CourseStatusDownloaded.Value = ExctractBytesFromOffset(tmpfileBytes, DownloadedCourseOffset);
-            //if (tmpfileBytes[DownloadedCourseOffset] == 0x01) CourseStatusDownloaded.Checked = true;
-            //else CourseStatusDownloaded.Checked = false;
             CourseStatusUploaded.Value = ExctractBytesFromOffset(tmpfileBytes, UploadedCourseOffset);
-            //if (tmpfileBytes[UploadedCourseOffset] == 0x01) CourseStatusUploaded.Checked = true;
-            //else CourseStatusUploaded.Checked = false;
             CourseStatusRemoved.Value = ExctractBytesFromOffset(tmpfileBytes, RemovedCourseOffset);
-            //if (tmpfileBytes[RemovedCourseOffset] == 0x01) CourseStatusRemoved.Checked = true;
-            //else CourseStatusRemoved.Checked = false;
         }
 
         static public void WriteSMM1Course(ref string currentFilePath,
@@ -287,23 +261,10 @@ namespace SMM_D4TA_EDITOR
             tmpfileBytes[CourseDateYearEndOffset] = (byte)(NewCourseDateYear & 0xFF);
 
             tmpfileBytes[CourseDateMonthOffset] = (byte)CourseDateMonth.Value;
-
             tmpfileBytes[CourseDateDayOffset] = (byte)CourseDateDay.Value;
-
             tmpfileBytes[CourseDateHourOffset] = (byte)CourseDateHour.Value;
-
             tmpfileBytes[CourseDateMinuteOffset] = (byte)CourseDateMinute.Value;
 
-            //byte physicsValue = 0;
-            //if (CourseUpdatePhysics.SelectedIndex == 1) physicsValue = 1;
-            //else if (CourseUpdatePhysics.SelectedIndex == 2) physicsValue = 2;
-            //else if (CourseUpdatePhysics.SelectedIndex == 3) physicsValue = 3;
-            //else if (CourseUpdatePhysics.SelectedIndex == 4) physicsValue = 4;
-            //else if (CourseUpdatePhysics.SelectedIndex == 5) physicsValue = 5;
-            //else if (CourseUpdatePhysics.SelectedIndex == 6) physicsValue = 6;
-            //else if (CourseUpdatePhysics.SelectedIndex == 7) physicsValue = 7;
-            //else physicsValue = 0;
-            //Insert physics byte value to the file
             tmpfileBytes[CourseUpdatePhysicsOffset] = (byte)CourseUpdatePhysics.Value;
 
             //This writes the 6 suffix bytes for course ID
@@ -336,24 +297,11 @@ namespace SMM_D4TA_EDITOR
             //Insert those bytes to the file
             Array.Copy(paddedNameBytes, 0, tmpfileBytes, CourseNameStartOffset, 64);
 
-            //string styleValue;
-            //if (CourseStyleSettings.SelectedIndex == 0) styleValue = "M1";
-            //else if (CourseStyleSettings.SelectedIndex == 1) styleValue = "M3";
-            //else if (CourseStyleSettings.SelectedIndex == 2) styleValue = "MW";
-            //else if (CourseStyleSettings.SelectedIndex == 3) styleValue = "WU";
-            //else styleValue = "M1";
             //Insert style byte value to the file
             byte[] styleBytes = Encoding.ASCII.GetBytes(CourseStyleSettings.Text);
             tmpfileBytes[CourseStyleStartOffset] = styleBytes[0];
             tmpfileBytes[CourseStyleEndOffset] = styleBytes[1];
 
-            //byte themeValue = 0;
-            //if (CourseTheme.SelectedIndex == 1) themeValue = 1;
-            //else if (CourseTheme.SelectedIndex == 2) themeValue = 2;
-            //else if (CourseTheme.SelectedIndex == 3) themeValue = 3;
-            //else if (CourseTheme.SelectedIndex == 4) themeValue = 4;
-            //else if (CourseTheme.SelectedIndex == 5) themeValue = 5;
-            //else themeValue = 0;
             //Insert theme byte value to the file
             tmpfileBytes[CourseThemeOffset] = (byte)CourseTheme.Value;
 
@@ -361,12 +309,6 @@ namespace SMM_D4TA_EDITOR
             tmpfileBytes[CourseTimerStartOffset] = (byte)(NewCourseTimer >> 8);
             tmpfileBytes[CourseTimerEndOffset] = (byte)(NewCourseTimer & 0xFF);
 
-            //byte scrollValue = 0;
-            //if (CourseScroll.SelectedIndex == 1) scrollValue = 1;
-            //else if (CourseScroll.SelectedIndex == 2) scrollValue = 2;
-            //else if (CourseScroll.SelectedIndex == 3) scrollValue = 3;
-            //else if (CourseScroll.SelectedIndex == 4) scrollValue = 4;
-            //else scrollValue = 0;
             //Insert scroll byte value to the file
             tmpfileBytes[CourseScrollSettingsOffset] = (byte)CourseScroll.Value;
 
@@ -383,26 +325,9 @@ namespace SMM_D4TA_EDITOR
             else tmpfileBytes[ClearCheckOffset] = 0x00;
 
             tmpfileBytes[OfficialCourseStatusOffset] = (byte)OfficialCourse.Value;
-            //if (OfficialCourse.SelectedIndex == 1) tmpfileBytes[OfficialCourseStatusOffset] = 1;
-            //else if (OfficialCourse.SelectedIndex == 2) tmpfileBytes[OfficialCourseStatusOffset] = 2;
-            //else if (OfficialCourse.SelectedIndex == 3) tmpfileBytes[OfficialCourseStatusOffset] = 3;
-            //else if (OfficialCourse.SelectedIndex == 4) tmpfileBytes[OfficialCourseStatusOffset] = 4;
-            //else if (OfficialCourse.SelectedIndex == 5) tmpfileBytes[OfficialCourseStatusOffset] = 5;
-            //else if (OfficialCourse.SelectedIndex == 6) tmpfileBytes[OfficialCourseStatusOffset] = 6;
-            //else if (OfficialCourse.SelectedIndex == 7) tmpfileBytes[OfficialCourseStatusOffset] = 7;
-            //else if (OfficialCourse.SelectedIndex == 8) tmpfileBytes[OfficialCourseStatusOffset] = 8;
-            //else if (OfficialCourse.SelectedIndex == 9) tmpfileBytes[OfficialCourseStatusOffset] = 0x1D;
-            //else tmpfileBytes[OfficialCourseStatusOffset] = 0x0;
-
             tmpfileBytes[DownloadedCourseOffset] = (byte)CourseStatusDownloaded.Value;
-            //if (CourseStatusDownloaded.Checked) tmpfileBytes[DownloadedCourseOffset] = 0x01;
-            //else tmpfileBytes[DownloadedCourseOffset] = 0x00;
             tmpfileBytes[UploadedCourseOffset] = (byte)CourseStatusUploaded.Value;
-            //if (CourseStatusUploaded.Checked) tmpfileBytes[UploadedCourseOffset] = 0x01;
-            //else tmpfileBytes[UploadedCourseOffset] = 0x00;
-            tmpfileBytes[RemovedCourseOffset] = (byte)CourseStatusRemoved.Value;
-            //if (CourseStatusRemoved.Checked) tmpfileBytes[RemovedCourseOffset] = 0x01; //Here used to be an "UploadedCourseOffset" instead of "RemovedCourseOffset", hopefully I'm testing it to see if there's any bug
-            //else tmpfileBytes[RemovedCourseOffset] = 0x00;
+            tmpfileBytes[RemovedCourseOffset] = (byte)CourseStatusRemoved.Value; //Here used to be an "UploadedCourseOffset" instead of "RemovedCourseOffset", hopefully I'm testing it to see if there's any bug //October 10th 2026: Should I delete this comment?
 
             WriteChecksumCRC32(tmpfileBytes);
 
@@ -422,18 +347,18 @@ namespace SMM_D4TA_EDITOR
             Array.Copy(checksum, 0, fileBytes, CRC32FileOffset, CRC32FileSize);
         }
 
-        static public byte ExctractBytesFromOffset(byte[] fileBytes, int Offset) //I'll improve this function later
+        static public byte ExctractBytesFromOffset(byte[] fileBytes, int Offset) //I'll improve this function later //October 10th 2026: What does later actually means???
         {
             byte[] EntryByte = new byte[1];
             Array.Copy(fileBytes, Offset, EntryByte, 0, 1);
             ushort ResultByte = (ushort)(EntryByte[0]);
 
             return (byte)ResultByte; //Why am I creating a "Result Byte" as "ushort" type and then converting it to byte?!
-        }
+        } //October 10th 2026: I'm so confused right now
 
-        static string GenerateCourseIdPrefix(ulong suffix)
+        static string GenerateCourseIdPrefix(ulong suffix) //This needs to be a global function //Oct 20th 2026: Done
         {
-            byte[] baseKey = Encoding.ASCII.GetBytes(KeyAccessSMM1);
+            byte[] baseKey = Encoding.ASCII.GetBytes(KeyAccessSMM1); //Yeah, I'm going to make key access a flobal variable and also all constants //Aug 8th 2026: Done
             //MD5 to baseKey
             using (var md5 = MD5.Create())
             {
@@ -450,6 +375,17 @@ namespace SMM_D4TA_EDITOR
             //Checksum[3:1:-1], bytes 3 & 2 reversed
             string prefix = checksum[3].ToString("X2") + checksum[2].ToString("X2");
             return prefix;
+        }
+
+        public static string FormatCourseID(int levelId)
+        {
+            string prefix = GenerateCourseIdPrefix((ulong)levelId);
+
+            string suffixHex = levelId.ToString("X12");
+
+            string fullHex = prefix + suffixHex;
+
+            return $"{fullHex.Substring(0, 4)}-" + $"{fullHex.Substring(4, 4)}-" + $"{fullHex.Substring(8, 4)}-" + $"{fullHex.Substring(12, 4)}";
         }
 
         //Is now a function because Items and Sounds are separated inside .cdt but both works very similar
