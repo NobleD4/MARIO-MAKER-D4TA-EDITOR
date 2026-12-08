@@ -106,7 +106,6 @@
             this.LABEL_GameVersion_ClearCheck = new System.Windows.Forms.Label();
             this.ComboBox_GameVersion_ClearCheck = new System.Windows.Forms.ComboBox();
             this.NUMERIC_ClearCheckTime = new System.Windows.Forms.NumericUpDown();
-            this.LABEL_ClearCheckTime = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.NUMERIC_ClearCheckTimeSeconds = new System.Windows.Forms.NumericUpDown();
             this.NUMERIC_ClearCheckTimeMinutes = new System.Windows.Forms.NumericUpDown();
@@ -123,6 +122,9 @@
             this.NUMERIC_CourseStatusUploaded = new System.Windows.Forms.NumericUpDown();
             this.NUMERIC_CourseStatusRemoved = new System.Windows.Forms.NumericUpDown();
             this.NUMERIC_UploadReady = new System.Windows.Forms.NumericUpDown();
+            this.label2 = new System.Windows.Forms.Label();
+            this.GROUPBOX_ClearCheckTime = new System.Windows.Forms.GroupBox();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_CourseTimer)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_CourseMonth)).BeginInit();
@@ -146,6 +148,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_CourseStatusUploaded)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_CourseStatusRemoved)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_UploadReady)).BeginInit();
+            this.GROUPBOX_ClearCheckTime.SuspendLayout();
+            this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
             // menuStrip1
@@ -157,7 +161,7 @@
             this.ToolStripMenuItem_ImportFFSD});
             this.menuStrip1.Location = new System.Drawing.Point(0, 24);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(784, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(634, 24);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -239,12 +243,12 @@
             // 
             // OpenFileDialog_CourseFile
             // 
-            this.OpenFileDialog_CourseFile.Filter = "SMM1 & SMM2|*.cdt;*.bcd";
+            this.OpenFileDialog_CourseFile.Filter = "SMM1 & SMM2|*.cdt;*.bcd|All files|*.*";
             // 
             // TB_CourseName
             // 
             this.TB_CourseName.Enabled = false;
-            this.TB_CourseName.Location = new System.Drawing.Point(207, 71);
+            this.TB_CourseName.Location = new System.Drawing.Point(12, 66);
             this.TB_CourseName.MaxLength = 32;
             this.TB_CourseName.Name = "TB_CourseName";
             this.TB_CourseName.Size = new System.Drawing.Size(210, 20);
@@ -253,7 +257,7 @@
             // LABEL_CourseName
             // 
             this.LABEL_CourseName.AutoSize = true;
-            this.LABEL_CourseName.Location = new System.Drawing.Point(204, 55);
+            this.LABEL_CourseName.Location = new System.Drawing.Point(9, 50);
             this.LABEL_CourseName.Name = "LABEL_CourseName";
             this.LABEL_CourseName.Size = new System.Drawing.Size(81, 13);
             this.LABEL_CourseName.TabIndex = 0;
@@ -262,7 +266,7 @@
             // BUTTON_SaveFile
             // 
             this.BUTTON_SaveFile.Enabled = false;
-            this.BUTTON_SaveFile.Location = new System.Drawing.Point(672, 426);
+            this.BUTTON_SaveFile.Location = new System.Drawing.Point(522, 426);
             this.BUTTON_SaveFile.Name = "BUTTON_SaveFile";
             this.BUTTON_SaveFile.Size = new System.Drawing.Size(100, 23);
             this.BUTTON_SaveFile.TabIndex = 30;
@@ -273,7 +277,7 @@
             // BUTTON_Cancel
             // 
             this.BUTTON_Cancel.Enabled = false;
-            this.BUTTON_Cancel.Location = new System.Drawing.Point(591, 426);
+            this.BUTTON_Cancel.Location = new System.Drawing.Point(441, 426);
             this.BUTTON_Cancel.Name = "BUTTON_Cancel";
             this.BUTTON_Cancel.Size = new System.Drawing.Size(75, 23);
             this.BUTTON_Cancel.TabIndex = 29;
@@ -285,12 +289,13 @@
             // 
             this.CHECK_UploadReady.AutoSize = true;
             this.CHECK_UploadReady.Enabled = false;
-            this.CHECK_UploadReady.Location = new System.Drawing.Point(10, 351);
+            this.CHECK_UploadReady.Location = new System.Drawing.Point(217, 364);
             this.CHECK_UploadReady.Name = "CHECK_UploadReady";
             this.CHECK_UploadReady.Size = new System.Drawing.Size(101, 17);
             this.CHECK_UploadReady.TabIndex = 28;
             this.CHECK_UploadReady.Text = "<Upload ready>";
             this.CHECK_UploadReady.UseVisualStyleBackColor = true;
+            this.CHECK_UploadReady.Visible = false;
             // 
             // NUMERIC_CourseTimer
             // 
@@ -300,7 +305,7 @@
             0,
             0,
             0});
-            this.NUMERIC_CourseTimer.Location = new System.Drawing.Point(424, 112);
+            this.NUMERIC_CourseTimer.Location = new System.Drawing.Point(225, 67);
             this.NUMERIC_CourseTimer.Maximum = new decimal(new int[] {
             65535,
             0,
@@ -313,7 +318,7 @@
             // LABEL_Timer
             // 
             this.LABEL_Timer.AutoSize = true;
-            this.LABEL_Timer.Location = new System.Drawing.Point(421, 96);
+            this.LABEL_Timer.Location = new System.Drawing.Point(222, 51);
             this.LABEL_Timer.Name = "LABEL_Timer";
             this.LABEL_Timer.Size = new System.Drawing.Size(45, 13);
             this.LABEL_Timer.TabIndex = 0;
@@ -322,7 +327,7 @@
             // LABEL_LastItemPlaced
             // 
             this.LABEL_LastItemPlaced.AutoSize = true;
-            this.LABEL_LastItemPlaced.Location = new System.Drawing.Point(7, 385);
+            this.LABEL_LastItemPlaced.Location = new System.Drawing.Point(214, 385);
             this.LABEL_LastItemPlaced.Name = "LABEL_LastItemPlaced";
             this.LABEL_LastItemPlaced.Size = new System.Drawing.Size(141, 13);
             this.LABEL_LastItemPlaced.TabIndex = 0;
@@ -331,7 +336,7 @@
             // LABEL_ClearCheckStatus
             // 
             this.LABEL_ClearCheckStatus.AutoSize = true;
-            this.LABEL_ClearCheckStatus.Location = new System.Drawing.Point(421, 74);
+            this.LABEL_ClearCheckStatus.Location = new System.Drawing.Point(278, 267);
             this.LABEL_ClearCheckStatus.Name = "LABEL_ClearCheckStatus";
             this.LABEL_ClearCheckStatus.Size = new System.Drawing.Size(76, 13);
             this.LABEL_ClearCheckStatus.TabIndex = 0;
@@ -340,7 +345,7 @@
             // BUTTON_TimerMaximum
             // 
             this.BUTTON_TimerMaximum.Enabled = false;
-            this.BUTTON_TimerMaximum.Location = new System.Drawing.Point(546, 110);
+            this.BUTTON_TimerMaximum.Location = new System.Drawing.Point(347, 65);
             this.BUTTON_TimerMaximum.Name = "BUTTON_TimerMaximum";
             this.BUTTON_TimerMaximum.Size = new System.Drawing.Size(50, 23);
             this.BUTTON_TimerMaximum.TabIndex = 17;
@@ -351,7 +356,7 @@
             // BUTTON_TimerMinimum
             // 
             this.BUTTON_TimerMinimum.Enabled = false;
-            this.BUTTON_TimerMinimum.Location = new System.Drawing.Point(490, 110);
+            this.BUTTON_TimerMinimum.Location = new System.Drawing.Point(291, 65);
             this.BUTTON_TimerMinimum.Name = "BUTTON_TimerMinimum";
             this.BUTTON_TimerMinimum.Size = new System.Drawing.Size(50, 23);
             this.BUTTON_TimerMinimum.TabIndex = 16;
@@ -386,7 +391,7 @@
             "SMW",
             "NSMBU",
             "3DW"});
-            this.ComboBox_Style_Settings.Location = new System.Drawing.Point(10, 149);
+            this.ComboBox_Style_Settings.Location = new System.Drawing.Point(12, 184);
             this.ComboBox_Style_Settings.Name = "ComboBox_Style_Settings";
             this.ComboBox_Style_Settings.Size = new System.Drawing.Size(135, 21);
             this.ComboBox_Style_Settings.TabIndex = 2;
@@ -397,7 +402,7 @@
             this.ComboBox_Physics_Settings.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ComboBox_Physics_Settings.Enabled = false;
             this.ComboBox_Physics_Settings.FormattingEnabled = true;
-            this.ComboBox_Physics_Settings.Location = new System.Drawing.Point(10, 71);
+            this.ComboBox_Physics_Settings.Location = new System.Drawing.Point(13, 224);
             this.ComboBox_Physics_Settings.Name = "ComboBox_Physics_Settings";
             this.ComboBox_Physics_Settings.Size = new System.Drawing.Size(135, 21);
             this.ComboBox_Physics_Settings.TabIndex = 0;
@@ -406,7 +411,7 @@
             // LABEL_Physics
             // 
             this.LABEL_Physics.AutoSize = true;
-            this.LABEL_Physics.Location = new System.Drawing.Point(10, 55);
+            this.LABEL_Physics.Location = new System.Drawing.Point(13, 208);
             this.LABEL_Physics.Name = "LABEL_Physics";
             this.LABEL_Physics.Size = new System.Drawing.Size(55, 13);
             this.LABEL_Physics.TabIndex = 0;
@@ -415,7 +420,7 @@
             // LABEL_Style
             // 
             this.LABEL_Style.AutoSize = true;
-            this.LABEL_Style.Location = new System.Drawing.Point(10, 133);
+            this.LABEL_Style.Location = new System.Drawing.Point(12, 168);
             this.LABEL_Style.Name = "LABEL_Style";
             this.LABEL_Style.Size = new System.Drawing.Size(42, 13);
             this.LABEL_Style.TabIndex = 0;
@@ -426,7 +431,7 @@
             this.ComboBox_Theme_Settings.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ComboBox_Theme_Settings.Enabled = false;
             this.ComboBox_Theme_Settings.FormattingEnabled = true;
-            this.ComboBox_Theme_Settings.Location = new System.Drawing.Point(10, 188);
+            this.ComboBox_Theme_Settings.Location = new System.Drawing.Point(206, 184);
             this.ComboBox_Theme_Settings.Name = "ComboBox_Theme_Settings";
             this.ComboBox_Theme_Settings.Size = new System.Drawing.Size(135, 21);
             this.ComboBox_Theme_Settings.TabIndex = 8;
@@ -435,7 +440,7 @@
             // LABEL_Theme
             // 
             this.LABEL_Theme.AutoSize = true;
-            this.LABEL_Theme.Location = new System.Drawing.Point(10, 172);
+            this.LABEL_Theme.Location = new System.Drawing.Point(206, 168);
             this.LABEL_Theme.Name = "LABEL_Theme";
             this.LABEL_Theme.Size = new System.Drawing.Size(52, 13);
             this.LABEL_Theme.TabIndex = 0;
@@ -444,7 +449,7 @@
             // LABEL_CourseCreator
             // 
             this.LABEL_CourseCreator.AutoSize = true;
-            this.LABEL_CourseCreator.Location = new System.Drawing.Point(204, 249);
+            this.LABEL_CourseCreator.Location = new System.Drawing.Point(357, 128);
             this.LABEL_CourseCreator.Name = "LABEL_CourseCreator";
             this.LABEL_CourseCreator.Size = new System.Drawing.Size(53, 13);
             this.LABEL_CourseCreator.TabIndex = 0;
@@ -453,7 +458,7 @@
             // TB_CourseCreator
             // 
             this.TB_CourseCreator.Enabled = false;
-            this.TB_CourseCreator.Location = new System.Drawing.Point(207, 265);
+            this.TB_CourseCreator.Location = new System.Drawing.Point(360, 144);
             this.TB_CourseCreator.MaxLength = 10;
             this.TB_CourseCreator.Name = "TB_CourseCreator";
             this.TB_CourseCreator.ReadOnly = true;
@@ -463,7 +468,7 @@
             // NUMERIC_CourseMonth
             // 
             this.NUMERIC_CourseMonth.Enabled = false;
-            this.NUMERIC_CourseMonth.Location = new System.Drawing.Point(257, 316);
+            this.NUMERIC_CourseMonth.Location = new System.Drawing.Point(6, 71);
             this.NUMERIC_CourseMonth.Maximum = new decimal(new int[] {
             255,
             0,
@@ -476,7 +481,7 @@
             // NUMERIC_CourseDay
             // 
             this.NUMERIC_CourseDay.Enabled = false;
-            this.NUMERIC_CourseDay.Location = new System.Drawing.Point(312, 316);
+            this.NUMERIC_CourseDay.Location = new System.Drawing.Point(72, 71);
             this.NUMERIC_CourseDay.Maximum = new decimal(new int[] {
             255,
             0,
@@ -489,7 +494,7 @@
             // NUMERIC_CourseHour
             // 
             this.NUMERIC_CourseHour.Enabled = false;
-            this.NUMERIC_CourseHour.Location = new System.Drawing.Point(367, 316);
+            this.NUMERIC_CourseHour.Location = new System.Drawing.Point(6, 110);
             this.NUMERIC_CourseHour.Maximum = new decimal(new int[] {
             255,
             0,
@@ -502,7 +507,7 @@
             // NUMERIC_CourseMinute
             // 
             this.NUMERIC_CourseMinute.Enabled = false;
-            this.NUMERIC_CourseMinute.Location = new System.Drawing.Point(433, 316);
+            this.NUMERIC_CourseMinute.Location = new System.Drawing.Point(72, 110);
             this.NUMERIC_CourseMinute.Maximum = new decimal(new int[] {
             255,
             0,
@@ -516,7 +521,7 @@
             // 
             this.CHECK_SetDateTimeNow.AutoSize = true;
             this.CHECK_SetDateTimeNow.Enabled = false;
-            this.CHECK_SetDateTimeNow.Location = new System.Drawing.Point(491, 319);
+            this.CHECK_SetDateTimeNow.Location = new System.Drawing.Point(72, 33);
             this.CHECK_SetDateTimeNow.Name = "CHECK_SetDateTimeNow";
             this.CHECK_SetDateTimeNow.Size = new System.Drawing.Size(120, 17);
             this.CHECK_SetDateTimeNow.TabIndex = 23;
@@ -527,7 +532,7 @@
             // LABEL_CourseMonth
             // 
             this.LABEL_CourseMonth.AutoSize = true;
-            this.LABEL_CourseMonth.Location = new System.Drawing.Point(258, 300);
+            this.LABEL_CourseMonth.Location = new System.Drawing.Point(7, 55);
             this.LABEL_CourseMonth.Name = "LABEL_CourseMonth";
             this.LABEL_CourseMonth.Size = new System.Drawing.Size(49, 13);
             this.LABEL_CourseMonth.TabIndex = 0;
@@ -536,7 +541,7 @@
             // LABEL_CourseDay
             // 
             this.LABEL_CourseDay.AutoSize = true;
-            this.LABEL_CourseDay.Location = new System.Drawing.Point(314, 300);
+            this.LABEL_CourseDay.Location = new System.Drawing.Point(74, 55);
             this.LABEL_CourseDay.Name = "LABEL_CourseDay";
             this.LABEL_CourseDay.Size = new System.Drawing.Size(38, 13);
             this.LABEL_CourseDay.TabIndex = 0;
@@ -545,7 +550,7 @@
             // TwoDots
             // 
             this.TwoDots.AutoSize = true;
-            this.TwoDots.Location = new System.Drawing.Point(420, 319);
+            this.TwoDots.Location = new System.Drawing.Point(59, 113);
             this.TwoDots.Name = "TwoDots";
             this.TwoDots.Size = new System.Drawing.Size(10, 13);
             this.TwoDots.TabIndex = 31;
@@ -554,7 +559,7 @@
             // LABEL_CourseHour
             // 
             this.LABEL_CourseHour.AutoSize = true;
-            this.LABEL_CourseHour.Location = new System.Drawing.Point(368, 300);
+            this.LABEL_CourseHour.Location = new System.Drawing.Point(7, 94);
             this.LABEL_CourseHour.Name = "LABEL_CourseHour";
             this.LABEL_CourseHour.Size = new System.Drawing.Size(42, 13);
             this.LABEL_CourseHour.TabIndex = 0;
@@ -563,7 +568,7 @@
             // LABEL_CourseMinute
             // 
             this.LABEL_CourseMinute.AutoSize = true;
-            this.LABEL_CourseMinute.Location = new System.Drawing.Point(436, 300);
+            this.LABEL_CourseMinute.Location = new System.Drawing.Point(75, 94);
             this.LABEL_CourseMinute.Name = "LABEL_CourseMinute";
             this.LABEL_CourseMinute.Size = new System.Drawing.Size(51, 13);
             this.LABEL_CourseMinute.TabIndex = 0;
@@ -572,7 +577,7 @@
             // NUMERIC_CourseYear
             // 
             this.NUMERIC_CourseYear.Enabled = false;
-            this.NUMERIC_CourseYear.Location = new System.Drawing.Point(191, 316);
+            this.NUMERIC_CourseYear.Location = new System.Drawing.Point(6, 32);
             this.NUMERIC_CourseYear.Maximum = new decimal(new int[] {
             65535,
             0,
@@ -585,7 +590,7 @@
             // LABEL_CourseYear
             // 
             this.LABEL_CourseYear.AutoSize = true;
-            this.LABEL_CourseYear.Location = new System.Drawing.Point(192, 300);
+            this.LABEL_CourseYear.Location = new System.Drawing.Point(7, 16);
             this.LABEL_CourseYear.Name = "LABEL_CourseYear";
             this.LABEL_CourseYear.Size = new System.Drawing.Size(41, 13);
             this.LABEL_CourseYear.TabIndex = 0;
@@ -594,7 +599,7 @@
             // TB_CourseIDprefix
             // 
             this.TB_CourseIDprefix.Enabled = false;
-            this.TB_CourseIDprefix.Location = new System.Drawing.Point(207, 189);
+            this.TB_CourseIDprefix.Location = new System.Drawing.Point(229, 105);
             this.TB_CourseIDprefix.MaxLength = 4;
             this.TB_CourseIDprefix.Name = "TB_CourseIDprefix";
             this.TB_CourseIDprefix.ReadOnly = true;
@@ -604,7 +609,7 @@
             // TB_CourseIDsuffix1
             // 
             this.TB_CourseIDsuffix1.Enabled = false;
-            this.TB_CourseIDsuffix1.Location = new System.Drawing.Point(253, 189);
+            this.TB_CourseIDsuffix1.Location = new System.Drawing.Point(275, 105);
             this.TB_CourseIDsuffix1.MaxLength = 4;
             this.TB_CourseIDsuffix1.Name = "TB_CourseIDsuffix1";
             this.TB_CourseIDsuffix1.Size = new System.Drawing.Size(40, 20);
@@ -613,7 +618,7 @@
             // TB_CourseIDsuffix2
             // 
             this.TB_CourseIDsuffix2.Enabled = false;
-            this.TB_CourseIDsuffix2.Location = new System.Drawing.Point(299, 189);
+            this.TB_CourseIDsuffix2.Location = new System.Drawing.Point(321, 105);
             this.TB_CourseIDsuffix2.MaxLength = 4;
             this.TB_CourseIDsuffix2.Name = "TB_CourseIDsuffix2";
             this.TB_CourseIDsuffix2.Size = new System.Drawing.Size(40, 20);
@@ -622,7 +627,7 @@
             // TB_CourseIDsuffix3
             // 
             this.TB_CourseIDsuffix3.Enabled = false;
-            this.TB_CourseIDsuffix3.Location = new System.Drawing.Point(345, 189);
+            this.TB_CourseIDsuffix3.Location = new System.Drawing.Point(367, 105);
             this.TB_CourseIDsuffix3.MaxLength = 4;
             this.TB_CourseIDsuffix3.Name = "TB_CourseIDsuffix3";
             this.TB_CourseIDsuffix3.Size = new System.Drawing.Size(40, 20);
@@ -631,7 +636,7 @@
             // LABEL_CourseID
             // 
             this.LABEL_CourseID.AutoSize = true;
-            this.LABEL_CourseID.Location = new System.Drawing.Point(204, 173);
+            this.LABEL_CourseID.Location = new System.Drawing.Point(226, 89);
             this.LABEL_CourseID.Name = "LABEL_CourseID";
             this.LABEL_CourseID.Size = new System.Drawing.Size(66, 13);
             this.LABEL_CourseID.TabIndex = 0;
@@ -641,7 +646,7 @@
             // 
             this.CHECK_CourseStatusDownloaded.AutoSize = true;
             this.CHECK_CourseStatusDownloaded.Enabled = false;
-            this.CHECK_CourseStatusDownloaded.Location = new System.Drawing.Point(10, 303);
+            this.CHECK_CourseStatusDownloaded.Location = new System.Drawing.Point(217, 301);
             this.CHECK_CourseStatusDownloaded.Name = "CHECK_CourseStatusDownloaded";
             this.CHECK_CourseStatusDownloaded.Size = new System.Drawing.Size(98, 17);
             this.CHECK_CourseStatusDownloaded.TabIndex = 25;
@@ -653,7 +658,7 @@
             // 
             this.CHECK_CourseStatusUploaded.AutoSize = true;
             this.CHECK_CourseStatusUploaded.Enabled = false;
-            this.CHECK_CourseStatusUploaded.Location = new System.Drawing.Point(10, 319);
+            this.CHECK_CourseStatusUploaded.Location = new System.Drawing.Point(217, 322);
             this.CHECK_CourseStatusUploaded.Name = "CHECK_CourseStatusUploaded";
             this.CHECK_CourseStatusUploaded.Size = new System.Drawing.Size(84, 17);
             this.CHECK_CourseStatusUploaded.TabIndex = 26;
@@ -665,7 +670,7 @@
             // 
             this.CHECK_CourseStatusRemoved.AutoSize = true;
             this.CHECK_CourseStatusRemoved.Enabled = false;
-            this.CHECK_CourseStatusRemoved.Location = new System.Drawing.Point(10, 335);
+            this.CHECK_CourseStatusRemoved.Location = new System.Drawing.Point(217, 343);
             this.CHECK_CourseStatusRemoved.Name = "CHECK_CourseStatusRemoved";
             this.CHECK_CourseStatusRemoved.Size = new System.Drawing.Size(84, 17);
             this.CHECK_CourseStatusRemoved.TabIndex = 27;
@@ -676,7 +681,7 @@
             // LABEL_LastSFXplaced
             // 
             this.LABEL_LastSFXplaced.AutoSize = true;
-            this.LABEL_LastSFXplaced.Location = new System.Drawing.Point(7, 399);
+            this.LABEL_LastSFXplaced.Location = new System.Drawing.Point(214, 399);
             this.LABEL_LastSFXplaced.Name = "LABEL_LastSFXplaced";
             this.LABEL_LastSFXplaced.Size = new System.Drawing.Size(97, 13);
             this.LABEL_LastSFXplaced.TabIndex = 0;
@@ -685,7 +690,7 @@
             // BUTTON_CopyID
             // 
             this.BUTTON_CopyID.Enabled = false;
-            this.BUTTON_CopyID.Location = new System.Drawing.Point(391, 187);
+            this.BUTTON_CopyID.Location = new System.Drawing.Point(413, 103);
             this.BUTTON_CopyID.Name = "BUTTON_CopyID";
             this.BUTTON_CopyID.Size = new System.Drawing.Size(71, 23);
             this.BUTTON_CopyID.TabIndex = 7;
@@ -696,7 +701,7 @@
             // NUMERIC_CountryCode
             // 
             this.NUMERIC_CountryCode.Enabled = false;
-            this.NUMERIC_CountryCode.Location = new System.Drawing.Point(313, 265);
+            this.NUMERIC_CountryCode.Location = new System.Drawing.Point(466, 144);
             this.NUMERIC_CountryCode.Maximum = new decimal(new int[] {
             255,
             0,
@@ -709,7 +714,7 @@
             // LABEL_Country
             // 
             this.LABEL_Country.AutoSize = true;
-            this.LABEL_Country.Location = new System.Drawing.Point(310, 249);
+            this.LABEL_Country.Location = new System.Drawing.Point(463, 128);
             this.LABEL_Country.Name = "LABEL_Country";
             this.LABEL_Country.Size = new System.Drawing.Size(55, 13);
             this.LABEL_Country.TabIndex = 0;
@@ -718,7 +723,7 @@
             // LABEL_CourseLength
             // 
             this.LABEL_CourseLength.AutoSize = true;
-            this.LABEL_CourseLength.Location = new System.Drawing.Point(420, 134);
+            this.LABEL_CourseLength.Location = new System.Drawing.Point(400, 51);
             this.LABEL_CourseLength.Name = "LABEL_CourseLength";
             this.LABEL_CourseLength.Size = new System.Drawing.Size(52, 13);
             this.LABEL_CourseLength.TabIndex = 0;
@@ -732,7 +737,7 @@
             0,
             0,
             0});
-            this.NUMERIC_Length.Location = new System.Drawing.Point(423, 150);
+            this.NUMERIC_Length.Location = new System.Drawing.Point(403, 67);
             this.NUMERIC_Length.Maximum = new decimal(new int[] {
             3840,
             0,
@@ -751,7 +756,7 @@
             // LABEL_CourseLengthDisplay
             // 
             this.LABEL_CourseLengthDisplay.AutoSize = true;
-            this.LABEL_CourseLengthDisplay.Location = new System.Drawing.Point(488, 152);
+            this.LABEL_CourseLengthDisplay.Location = new System.Drawing.Point(468, 69);
             this.LABEL_CourseLengthDisplay.Name = "LABEL_CourseLengthDisplay";
             this.LABEL_CourseLengthDisplay.Size = new System.Drawing.Size(36, 13);
             this.LABEL_CourseLengthDisplay.TabIndex = 0;
@@ -760,7 +765,7 @@
             // LABEL_Scroll
             // 
             this.LABEL_Scroll.AutoSize = true;
-            this.LABEL_Scroll.Location = new System.Drawing.Point(12, 211);
+            this.LABEL_Scroll.Location = new System.Drawing.Point(405, 169);
             this.LABEL_Scroll.Name = "LABEL_Scroll";
             this.LABEL_Scroll.Size = new System.Drawing.Size(65, 13);
             this.LABEL_Scroll.TabIndex = 0;
@@ -771,7 +776,7 @@
             this.ComboBox_Scroll_Settings.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ComboBox_Scroll_Settings.Enabled = false;
             this.ComboBox_Scroll_Settings.FormattingEnabled = true;
-            this.ComboBox_Scroll_Settings.Location = new System.Drawing.Point(10, 226);
+            this.ComboBox_Scroll_Settings.Location = new System.Drawing.Point(403, 184);
             this.ComboBox_Scroll_Settings.Name = "ComboBox_Scroll_Settings";
             this.ComboBox_Scroll_Settings.Size = new System.Drawing.Size(135, 21);
             this.ComboBox_Scroll_Settings.TabIndex = 13;
@@ -782,7 +787,7 @@
             this.ComboBox_SelectMii.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ComboBox_SelectMii.Enabled = false;
             this.ComboBox_SelectMii.FormattingEnabled = true;
-            this.ComboBox_SelectMii.Location = new System.Drawing.Point(207, 225);
+            this.ComboBox_SelectMii.Location = new System.Drawing.Point(229, 144);
             this.ComboBox_SelectMii.Name = "ComboBox_SelectMii";
             this.ComboBox_SelectMii.Size = new System.Drawing.Size(125, 21);
             this.ComboBox_SelectMii.TabIndex = 12;
@@ -791,7 +796,7 @@
             // LABEL_SelectMii
             // 
             this.LABEL_SelectMii.AutoSize = true;
-            this.LABEL_SelectMii.Location = new System.Drawing.Point(207, 209);
+            this.LABEL_SelectMii.Location = new System.Drawing.Point(229, 128);
             this.LABEL_SelectMii.Name = "LABEL_SelectMii";
             this.LABEL_SelectMii.Size = new System.Drawing.Size(65, 13);
             this.LABEL_SelectMii.TabIndex = 0;
@@ -800,7 +805,7 @@
             // BUTTON_ExtractMii
             // 
             this.BUTTON_ExtractMii.Enabled = false;
-            this.BUTTON_ExtractMii.Location = new System.Drawing.Point(338, 225);
+            this.BUTTON_ExtractMii.Location = new System.Drawing.Point(532, 141);
             this.BUTTON_ExtractMii.Name = "BUTTON_ExtractMii";
             this.BUTTON_ExtractMii.Size = new System.Drawing.Size(82, 23);
             this.BUTTON_ExtractMii.TabIndex = 11;
@@ -813,7 +818,7 @@
             this.ComboBox_OfficialCourse.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ComboBox_OfficialCourse.Enabled = false;
             this.ComboBox_OfficialCourse.FormattingEnabled = true;
-            this.ComboBox_OfficialCourse.Location = new System.Drawing.Point(10, 265);
+            this.ComboBox_OfficialCourse.Location = new System.Drawing.Point(12, 264);
             this.ComboBox_OfficialCourse.Name = "ComboBox_OfficialCourse";
             this.ComboBox_OfficialCourse.Size = new System.Drawing.Size(135, 21);
             this.ComboBox_OfficialCourse.TabIndex = 24;
@@ -822,7 +827,7 @@
             // LABEL_OfficialCourse
             // 
             this.LABEL_OfficialCourse.AutoSize = true;
-            this.LABEL_OfficialCourse.Location = new System.Drawing.Point(12, 249);
+            this.LABEL_OfficialCourse.Location = new System.Drawing.Point(14, 248);
             this.LABEL_OfficialCourse.Name = "LABEL_OfficialCourse";
             this.LABEL_OfficialCourse.Size = new System.Drawing.Size(86, 13);
             this.LABEL_OfficialCourse.TabIndex = 58;
@@ -835,7 +840,7 @@
             // TB_CourseDescription
             // 
             this.TB_CourseDescription.Enabled = false;
-            this.TB_CourseDescription.Location = new System.Drawing.Point(207, 111);
+            this.TB_CourseDescription.Location = new System.Drawing.Point(12, 106);
             this.TB_CourseDescription.MaxLength = 75;
             this.TB_CourseDescription.Multiline = true;
             this.TB_CourseDescription.Name = "TB_CourseDescription";
@@ -845,7 +850,7 @@
             // LABEL_CourseDescription
             // 
             this.LABEL_CourseDescription.AutoSize = true;
-            this.LABEL_CourseDescription.Location = new System.Drawing.Point(208, 96);
+            this.LABEL_CourseDescription.Location = new System.Drawing.Point(13, 91);
             this.LABEL_CourseDescription.Name = "LABEL_CourseDescription";
             this.LABEL_CourseDescription.Size = new System.Drawing.Size(72, 13);
             this.LABEL_CourseDescription.TabIndex = 60;
@@ -854,7 +859,7 @@
             // LABEL_GameVersion_ClearCheck
             // 
             this.LABEL_GameVersion_ClearCheck.AutoSize = true;
-            this.LABEL_GameVersion_ClearCheck.Location = new System.Drawing.Point(10, 94);
+            this.LABEL_GameVersion_ClearCheck.Location = new System.Drawing.Point(207, 208);
             this.LABEL_GameVersion_ClearCheck.Name = "LABEL_GameVersion_ClearCheck";
             this.LABEL_GameVersion_ClearCheck.Size = new System.Drawing.Size(113, 13);
             this.LABEL_GameVersion_ClearCheck.TabIndex = 61;
@@ -865,7 +870,7 @@
             this.ComboBox_GameVersion_ClearCheck.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ComboBox_GameVersion_ClearCheck.Enabled = false;
             this.ComboBox_GameVersion_ClearCheck.FormattingEnabled = true;
-            this.ComboBox_GameVersion_ClearCheck.Location = new System.Drawing.Point(10, 110);
+            this.ComboBox_GameVersion_ClearCheck.Location = new System.Drawing.Point(207, 224);
             this.ComboBox_GameVersion_ClearCheck.Name = "ComboBox_GameVersion_ClearCheck";
             this.ComboBox_GameVersion_ClearCheck.Size = new System.Drawing.Size(135, 21);
             this.ComboBox_GameVersion_ClearCheck.TabIndex = 62;
@@ -879,7 +884,7 @@
             0,
             0,
             0});
-            this.NUMERIC_ClearCheckTime.Location = new System.Drawing.Point(486, 199);
+            this.NUMERIC_ClearCheckTime.Location = new System.Drawing.Point(6, 19);
             this.NUMERIC_ClearCheckTime.Maximum = new decimal(new int[] {
             2147483647,
             0,
@@ -894,19 +899,10 @@
             this.NUMERIC_ClearCheckTime.Size = new System.Drawing.Size(66, 20);
             this.NUMERIC_ClearCheckTime.TabIndex = 63;
             // 
-            // LABEL_ClearCheckTime
-            // 
-            this.LABEL_ClearCheckTime.AutoSize = true;
-            this.LABEL_ClearCheckTime.Location = new System.Drawing.Point(475, 183);
-            this.LABEL_ClearCheckTime.Name = "LABEL_ClearCheckTime";
-            this.LABEL_ClearCheckTime.Size = new System.Drawing.Size(98, 13);
-            this.LABEL_ClearCheckTime.TabIndex = 64;
-            this.LABEL_ClearCheckTime.Text = "<Clear check time>";
-            // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(539, 228);
+            this.label1.Location = new System.Drawing.Point(58, 59);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(10, 13);
             this.label1.TabIndex = 67;
@@ -915,7 +911,7 @@
             // NUMERIC_ClearCheckTimeSeconds
             // 
             this.NUMERIC_ClearCheckTimeSeconds.Enabled = false;
-            this.NUMERIC_ClearCheckTimeSeconds.Location = new System.Drawing.Point(552, 225);
+            this.NUMERIC_ClearCheckTimeSeconds.Location = new System.Drawing.Point(70, 56);
             this.NUMERIC_ClearCheckTimeSeconds.Maximum = new decimal(new int[] {
             255,
             0,
@@ -928,7 +924,7 @@
             // NUMERIC_ClearCheckTimeMinutes
             // 
             this.NUMERIC_ClearCheckTimeMinutes.Enabled = false;
-            this.NUMERIC_ClearCheckTimeMinutes.Location = new System.Drawing.Point(486, 225);
+            this.NUMERIC_ClearCheckTimeMinutes.Location = new System.Drawing.Point(6, 56);
             this.NUMERIC_ClearCheckTimeMinutes.Maximum = new decimal(new int[] {
             255,
             0,
@@ -941,7 +937,7 @@
             // NUMERIC_ClearCheckTimeMilliseconds
             // 
             this.NUMERIC_ClearCheckTimeMilliseconds.Enabled = false;
-            this.NUMERIC_ClearCheckTimeMilliseconds.Location = new System.Drawing.Point(608, 225);
+            this.NUMERIC_ClearCheckTimeMilliseconds.Location = new System.Drawing.Point(130, 56);
             this.NUMERIC_ClearCheckTimeMilliseconds.Maximum = new decimal(new int[] {
             255,
             0,
@@ -954,7 +950,7 @@
             // LABEL_ClearCheckAttempts
             // 
             this.LABEL_ClearCheckAttempts.AutoSize = true;
-            this.LABEL_ClearCheckAttempts.Location = new System.Drawing.Point(479, 266);
+            this.LABEL_ClearCheckAttempts.Location = new System.Drawing.Point(195, 248);
             this.LABEL_ClearCheckAttempts.Name = "LABEL_ClearCheckAttempts";
             this.LABEL_ClearCheckAttempts.Size = new System.Drawing.Size(119, 13);
             this.LABEL_ClearCheckAttempts.TabIndex = 70;
@@ -963,7 +959,7 @@
             // NUMERIC_ClearCheckAttempts
             // 
             this.NUMERIC_ClearCheckAttempts.Enabled = false;
-            this.NUMERIC_ClearCheckAttempts.Location = new System.Drawing.Point(490, 282);
+            this.NUMERIC_ClearCheckAttempts.Location = new System.Drawing.Point(206, 264);
             this.NUMERIC_ClearCheckAttempts.Maximum = new decimal(new int[] {
             2147483647,
             0,
@@ -981,7 +977,7 @@
             // NUMERIC_Physics_Settings
             // 
             this.NUMERIC_Physics_Settings.Enabled = false;
-            this.NUMERIC_Physics_Settings.Location = new System.Drawing.Point(151, 72);
+            this.NUMERIC_Physics_Settings.Location = new System.Drawing.Point(154, 225);
             this.NUMERIC_Physics_Settings.Maximum = new decimal(new int[] {
             255,
             0,
@@ -995,7 +991,7 @@
             // NUMERIC_Scroll_Settings
             // 
             this.NUMERIC_Scroll_Settings.Enabled = false;
-            this.NUMERIC_Scroll_Settings.Location = new System.Drawing.Point(151, 226);
+            this.NUMERIC_Scroll_Settings.Location = new System.Drawing.Point(544, 184);
             this.NUMERIC_Scroll_Settings.Maximum = new decimal(new int[] {
             255,
             0,
@@ -1009,7 +1005,7 @@
             // NUMERIC_OfficialCourse
             // 
             this.NUMERIC_OfficialCourse.Enabled = false;
-            this.NUMERIC_OfficialCourse.Location = new System.Drawing.Point(151, 265);
+            this.NUMERIC_OfficialCourse.Location = new System.Drawing.Point(153, 264);
             this.NUMERIC_OfficialCourse.Maximum = new decimal(new int[] {
             255,
             0,
@@ -1023,7 +1019,7 @@
             // NUMERIC_GameVersion_ClearCheck
             // 
             this.NUMERIC_GameVersion_ClearCheck.Enabled = false;
-            this.NUMERIC_GameVersion_ClearCheck.Location = new System.Drawing.Point(151, 110);
+            this.NUMERIC_GameVersion_ClearCheck.Location = new System.Drawing.Point(348, 224);
             this.NUMERIC_GameVersion_ClearCheck.Maximum = new decimal(new int[] {
             255,
             0,
@@ -1037,7 +1033,7 @@
             // NUMERIC_Theme_Settings
             // 
             this.NUMERIC_Theme_Settings.Enabled = false;
-            this.NUMERIC_Theme_Settings.Location = new System.Drawing.Point(151, 189);
+            this.NUMERIC_Theme_Settings.Location = new System.Drawing.Point(347, 185);
             this.NUMERIC_Theme_Settings.Maximum = new decimal(new int[] {
             255,
             0,
@@ -1051,7 +1047,7 @@
             // TB_Style_Settings
             // 
             this.TB_Style_Settings.Enabled = false;
-            this.TB_Style_Settings.Location = new System.Drawing.Point(151, 150);
+            this.TB_Style_Settings.Location = new System.Drawing.Point(153, 185);
             this.TB_Style_Settings.MaxLength = 2;
             this.TB_Style_Settings.Name = "TB_Style_Settings";
             this.TB_Style_Settings.Size = new System.Drawing.Size(50, 20);
@@ -1061,7 +1057,7 @@
             // NUMERIC_CourseStatusDownloaded
             // 
             this.NUMERIC_CourseStatusDownloaded.Enabled = false;
-            this.NUMERIC_CourseStatusDownloaded.Location = new System.Drawing.Point(114, 298);
+            this.NUMERIC_CourseStatusDownloaded.Location = new System.Drawing.Point(324, 300);
             this.NUMERIC_CourseStatusDownloaded.Maximum = new decimal(new int[] {
             255,
             0,
@@ -1075,7 +1071,7 @@
             // NUMERIC_CourseStatusUploaded
             // 
             this.NUMERIC_CourseStatusUploaded.Enabled = false;
-            this.NUMERIC_CourseStatusUploaded.Location = new System.Drawing.Point(114, 316);
+            this.NUMERIC_CourseStatusUploaded.Location = new System.Drawing.Point(324, 321);
             this.NUMERIC_CourseStatusUploaded.Maximum = new decimal(new int[] {
             255,
             0,
@@ -1089,7 +1085,7 @@
             // NUMERIC_CourseStatusRemoved
             // 
             this.NUMERIC_CourseStatusRemoved.Enabled = false;
-            this.NUMERIC_CourseStatusRemoved.Location = new System.Drawing.Point(114, 332);
+            this.NUMERIC_CourseStatusRemoved.Location = new System.Drawing.Point(324, 342);
             this.NUMERIC_CourseStatusRemoved.Maximum = new decimal(new int[] {
             255,
             0,
@@ -1103,7 +1099,7 @@
             // NUMERIC_UploadReady
             // 
             this.NUMERIC_UploadReady.Enabled = false;
-            this.NUMERIC_UploadReady.Location = new System.Drawing.Point(114, 351);
+            this.NUMERIC_UploadReady.Location = new System.Drawing.Point(324, 363);
             this.NUMERIC_UploadReady.Maximum = new decimal(new int[] {
             255,
             0,
@@ -1112,13 +1108,61 @@
             this.NUMERIC_UploadReady.Name = "NUMERIC_UploadReady";
             this.NUMERIC_UploadReady.Size = new System.Drawing.Size(50, 20);
             this.NUMERIC_UploadReady.TabIndex = 81;
+            this.NUMERIC_UploadReady.Visible = false;
             this.NUMERIC_UploadReady.ValueChanged += new System.EventHandler(this.NUMERIC_UploadReady_ValueChanged);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(120, 59);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(10, 13);
+            this.label2.TabIndex = 82;
+            this.label2.Text = ".";
+            // 
+            // GROUPBOX_ClearCheckTime
+            // 
+            this.GROUPBOX_ClearCheckTime.Controls.Add(this.NUMERIC_ClearCheckTime);
+            this.GROUPBOX_ClearCheckTime.Controls.Add(this.label2);
+            this.GROUPBOX_ClearCheckTime.Controls.Add(this.NUMERIC_ClearCheckTimeMilliseconds);
+            this.GROUPBOX_ClearCheckTime.Controls.Add(this.NUMERIC_ClearCheckTimeMinutes);
+            this.GROUPBOX_ClearCheckTime.Controls.Add(this.NUMERIC_ClearCheckTimeSeconds);
+            this.GROUPBOX_ClearCheckTime.Controls.Add(this.label1);
+            this.GROUPBOX_ClearCheckTime.Location = new System.Drawing.Point(403, 209);
+            this.GROUPBOX_ClearCheckTime.Name = "GROUPBOX_ClearCheckTime";
+            this.GROUPBOX_ClearCheckTime.Size = new System.Drawing.Size(191, 86);
+            this.GROUPBOX_ClearCheckTime.TabIndex = 83;
+            this.GROUPBOX_ClearCheckTime.TabStop = false;
+            this.GROUPBOX_ClearCheckTime.Text = "<Clear check time>";
+            // 
+            // groupBox1
+            // 
+            this.groupBox1.Controls.Add(this.NUMERIC_CourseYear);
+            this.groupBox1.Controls.Add(this.LABEL_CourseYear);
+            this.groupBox1.Controls.Add(this.NUMERIC_CourseMonth);
+            this.groupBox1.Controls.Add(this.NUMERIC_CourseDay);
+            this.groupBox1.Controls.Add(this.LABEL_CourseMonth);
+            this.groupBox1.Controls.Add(this.LABEL_CourseDay);
+            this.groupBox1.Controls.Add(this.LABEL_CourseHour);
+            this.groupBox1.Controls.Add(this.NUMERIC_CourseHour);
+            this.groupBox1.Controls.Add(this.NUMERIC_CourseMinute);
+            this.groupBox1.Controls.Add(this.TwoDots);
+            this.groupBox1.Controls.Add(this.LABEL_CourseMinute);
+            this.groupBox1.Controls.Add(this.CHECK_SetDateTimeNow);
+            this.groupBox1.Location = new System.Drawing.Point(12, 291);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(200, 138);
+            this.groupBox1.TabIndex = 84;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "<Datetime>";
             // 
             // FORM_Main
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(784, 461);
+            this.ClientSize = new System.Drawing.Size(634, 461);
+            this.Controls.Add(this.groupBox1);
+            this.Controls.Add(this.GROUPBOX_ClearCheckTime);
             this.Controls.Add(this.NUMERIC_UploadReady);
             this.Controls.Add(this.NUMERIC_CourseStatusRemoved);
             this.Controls.Add(this.NUMERIC_CourseStatusUploaded);
@@ -1131,12 +1175,6 @@
             this.Controls.Add(this.NUMERIC_Physics_Settings);
             this.Controls.Add(this.LABEL_ClearCheckAttempts);
             this.Controls.Add(this.NUMERIC_ClearCheckAttempts);
-            this.Controls.Add(this.NUMERIC_ClearCheckTimeMilliseconds);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.NUMERIC_ClearCheckTimeSeconds);
-            this.Controls.Add(this.NUMERIC_ClearCheckTimeMinutes);
-            this.Controls.Add(this.LABEL_ClearCheckTime);
-            this.Controls.Add(this.NUMERIC_ClearCheckTime);
             this.Controls.Add(this.LABEL_GameVersion_ClearCheck);
             this.Controls.Add(this.ComboBox_GameVersion_ClearCheck);
             this.Controls.Add(this.LABEL_CourseDescription);
@@ -1163,18 +1201,6 @@
             this.Controls.Add(this.TB_CourseIDsuffix2);
             this.Controls.Add(this.TB_CourseIDsuffix1);
             this.Controls.Add(this.TB_CourseIDprefix);
-            this.Controls.Add(this.LABEL_CourseYear);
-            this.Controls.Add(this.NUMERIC_CourseYear);
-            this.Controls.Add(this.LABEL_CourseMinute);
-            this.Controls.Add(this.LABEL_CourseHour);
-            this.Controls.Add(this.TwoDots);
-            this.Controls.Add(this.LABEL_CourseDay);
-            this.Controls.Add(this.LABEL_CourseMonth);
-            this.Controls.Add(this.CHECK_SetDateTimeNow);
-            this.Controls.Add(this.NUMERIC_CourseMinute);
-            this.Controls.Add(this.NUMERIC_CourseHour);
-            this.Controls.Add(this.NUMERIC_CourseDay);
-            this.Controls.Add(this.NUMERIC_CourseMonth);
             this.Controls.Add(this.LABEL_CourseCreator);
             this.Controls.Add(this.TB_CourseCreator);
             this.Controls.Add(this.LABEL_Theme);
@@ -1223,18 +1249,6 @@
             this.Controls.SetChildIndex(this.LABEL_Theme, 0);
             this.Controls.SetChildIndex(this.TB_CourseCreator, 0);
             this.Controls.SetChildIndex(this.LABEL_CourseCreator, 0);
-            this.Controls.SetChildIndex(this.NUMERIC_CourseMonth, 0);
-            this.Controls.SetChildIndex(this.NUMERIC_CourseDay, 0);
-            this.Controls.SetChildIndex(this.NUMERIC_CourseHour, 0);
-            this.Controls.SetChildIndex(this.NUMERIC_CourseMinute, 0);
-            this.Controls.SetChildIndex(this.CHECK_SetDateTimeNow, 0);
-            this.Controls.SetChildIndex(this.LABEL_CourseMonth, 0);
-            this.Controls.SetChildIndex(this.LABEL_CourseDay, 0);
-            this.Controls.SetChildIndex(this.TwoDots, 0);
-            this.Controls.SetChildIndex(this.LABEL_CourseHour, 0);
-            this.Controls.SetChildIndex(this.LABEL_CourseMinute, 0);
-            this.Controls.SetChildIndex(this.NUMERIC_CourseYear, 0);
-            this.Controls.SetChildIndex(this.LABEL_CourseYear, 0);
             this.Controls.SetChildIndex(this.TB_CourseIDprefix, 0);
             this.Controls.SetChildIndex(this.TB_CourseIDsuffix1, 0);
             this.Controls.SetChildIndex(this.TB_CourseIDsuffix2, 0);
@@ -1261,12 +1275,6 @@
             this.Controls.SetChildIndex(this.LABEL_CourseDescription, 0);
             this.Controls.SetChildIndex(this.ComboBox_GameVersion_ClearCheck, 0);
             this.Controls.SetChildIndex(this.LABEL_GameVersion_ClearCheck, 0);
-            this.Controls.SetChildIndex(this.NUMERIC_ClearCheckTime, 0);
-            this.Controls.SetChildIndex(this.LABEL_ClearCheckTime, 0);
-            this.Controls.SetChildIndex(this.NUMERIC_ClearCheckTimeMinutes, 0);
-            this.Controls.SetChildIndex(this.NUMERIC_ClearCheckTimeSeconds, 0);
-            this.Controls.SetChildIndex(this.label1, 0);
-            this.Controls.SetChildIndex(this.NUMERIC_ClearCheckTimeMilliseconds, 0);
             this.Controls.SetChildIndex(this.NUMERIC_ClearCheckAttempts, 0);
             this.Controls.SetChildIndex(this.LABEL_ClearCheckAttempts, 0);
             this.Controls.SetChildIndex(this.NUMERIC_Physics_Settings, 0);
@@ -1279,6 +1287,8 @@
             this.Controls.SetChildIndex(this.NUMERIC_CourseStatusUploaded, 0);
             this.Controls.SetChildIndex(this.NUMERIC_CourseStatusRemoved, 0);
             this.Controls.SetChildIndex(this.NUMERIC_UploadReady, 0);
+            this.Controls.SetChildIndex(this.GROUPBOX_ClearCheckTime, 0);
+            this.Controls.SetChildIndex(this.groupBox1, 0);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_CourseTimer)).EndInit();
@@ -1303,6 +1313,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_CourseStatusUploaded)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_CourseStatusRemoved)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_UploadReady)).EndInit();
+            this.GROUPBOX_ClearCheckTime.ResumeLayout(false);
+            this.GROUPBOX_ClearCheckTime.PerformLayout();
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1387,7 +1401,6 @@
         private System.Windows.Forms.Label LABEL_GameVersion_ClearCheck;
         private System.Windows.Forms.ComboBox ComboBox_GameVersion_ClearCheck;
         private System.Windows.Forms.NumericUpDown NUMERIC_ClearCheckTime;
-        private System.Windows.Forms.Label LABEL_ClearCheckTime;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.NumericUpDown NUMERIC_ClearCheckTimeSeconds;
         private System.Windows.Forms.NumericUpDown NUMERIC_ClearCheckTimeMinutes;
@@ -1404,6 +1417,9 @@
         private System.Windows.Forms.NumericUpDown NUMERIC_CourseStatusUploaded;
         private System.Windows.Forms.NumericUpDown NUMERIC_CourseStatusRemoved;
         private System.Windows.Forms.NumericUpDown NUMERIC_UploadReady;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.GroupBox GROUPBOX_ClearCheckTime;
+        private System.Windows.Forms.GroupBox groupBox1;
     }
 }
 

@@ -45,7 +45,7 @@
             // COMBOBOX_Language_Settings
             // 
             this.COMBOBOX_Language_Settings.FormattingEnabled = true;
-            this.COMBOBOX_Language_Settings.Location = new System.Drawing.Point(200, 163);
+            this.COMBOBOX_Language_Settings.Location = new System.Drawing.Point(253, 163);
             this.COMBOBOX_Language_Settings.Name = "COMBOBOX_Language_Settings";
             this.COMBOBOX_Language_Settings.Size = new System.Drawing.Size(121, 21);
             this.COMBOBOX_Language_Settings.TabIndex = 1;
@@ -54,7 +54,7 @@
             // LABEL_Language
             // 
             this.LABEL_Language.AutoSize = true;
-            this.LABEL_Language.Location = new System.Drawing.Point(197, 147);
+            this.LABEL_Language.Location = new System.Drawing.Point(250, 147);
             this.LABEL_Language.Name = "LABEL_Language";
             this.LABEL_Language.Size = new System.Drawing.Size(67, 13);
             this.LABEL_Language.TabIndex = 0;
@@ -64,7 +64,7 @@
             // 
             this.label2.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(10, 51);
+            this.label2.Location = new System.Drawing.Point(65, 51);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(504, 40);
             this.label2.TabIndex = 3;
@@ -74,7 +74,7 @@
             // LINK_GitHub_SMMD4TAEDITOR
             // 
             this.LINK_GitHub_SMMD4TAEDITOR.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.LINK_GitHub_SMMD4TAEDITOR.Location = new System.Drawing.Point(10, 216);
+            this.LINK_GitHub_SMMD4TAEDITOR.Location = new System.Drawing.Point(65, 216);
             this.LINK_GitHub_SMMD4TAEDITOR.Name = "LINK_GitHub_SMMD4TAEDITOR";
             this.LINK_GitHub_SMMD4TAEDITOR.Size = new System.Drawing.Size(504, 20);
             this.LINK_GitHub_SMMD4TAEDITOR.TabIndex = 2;
@@ -86,7 +86,7 @@
             // LINK_GitHub_NSMBeMaintained
             // 
             this.LINK_GitHub_NSMBeMaintained.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.LINK_GitHub_NSMBeMaintained.Location = new System.Drawing.Point(10, 275);
+            this.LINK_GitHub_NSMBeMaintained.Location = new System.Drawing.Point(65, 275);
             this.LINK_GitHub_NSMBeMaintained.Name = "LINK_GitHub_NSMBeMaintained";
             this.LINK_GitHub_NSMBeMaintained.Size = new System.Drawing.Size(504, 20);
             this.LINK_GitHub_NSMBeMaintained.TabIndex = 4;
@@ -98,7 +98,7 @@
             // LINK_GitHub_NSMBeOriginal
             // 
             this.LINK_GitHub_NSMBeOriginal.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.LINK_GitHub_NSMBeOriginal.Location = new System.Drawing.Point(10, 292);
+            this.LINK_GitHub_NSMBeOriginal.Location = new System.Drawing.Point(65, 292);
             this.LINK_GitHub_NSMBeOriginal.Name = "LINK_GitHub_NSMBeOriginal";
             this.LINK_GitHub_NSMBeOriginal.Size = new System.Drawing.Size(504, 20);
             this.LINK_GitHub_NSMBeOriginal.TabIndex = 5;
@@ -110,7 +110,7 @@
             // LINK_GitHub_TheFourthDimension
             // 
             this.LINK_GitHub_TheFourthDimension.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.LINK_GitHub_TheFourthDimension.Location = new System.Drawing.Point(10, 327);
+            this.LINK_GitHub_TheFourthDimension.Location = new System.Drawing.Point(65, 327);
             this.LINK_GitHub_TheFourthDimension.Name = "LINK_GitHub_TheFourthDimension";
             this.LINK_GitHub_TheFourthDimension.Size = new System.Drawing.Size(504, 20);
             this.LINK_GitHub_TheFourthDimension.TabIndex = 7;
@@ -122,7 +122,7 @@
             // LINK_GitHub_SMM1LevelDownloader
             // 
             this.LINK_GitHub_SMM1LevelDownloader.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.LINK_GitHub_SMM1LevelDownloader.Location = new System.Drawing.Point(10, 309);
+            this.LINK_GitHub_SMM1LevelDownloader.Location = new System.Drawing.Point(65, 309);
             this.LINK_GitHub_SMM1LevelDownloader.Name = "LINK_GitHub_SMM1LevelDownloader";
             this.LINK_GitHub_SMM1LevelDownloader.Size = new System.Drawing.Size(504, 20);
             this.LINK_GitHub_SMM1LevelDownloader.TabIndex = 6;
@@ -134,7 +134,7 @@
             // LINK_GitHub_PointlessMaker
             // 
             this.LINK_GitHub_PointlessMaker.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.LINK_GitHub_PointlessMaker.Location = new System.Drawing.Point(13, 259);
+            this.LINK_GitHub_PointlessMaker.Location = new System.Drawing.Point(68, 259);
             this.LINK_GitHub_PointlessMaker.Name = "LINK_GitHub_PointlessMaker";
             this.LINK_GitHub_PointlessMaker.Size = new System.Drawing.Size(504, 20);
             this.LINK_GitHub_PointlessMaker.TabIndex = 3;
@@ -147,7 +147,7 @@
             // 
             this.LABEL_RelatedContent.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.LABEL_RelatedContent.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LABEL_RelatedContent.Location = new System.Drawing.Point(10, 240);
+            this.LABEL_RelatedContent.Location = new System.Drawing.Point(65, 240);
             this.LABEL_RelatedContent.Name = "LABEL_RelatedContent";
             this.LABEL_RelatedContent.Size = new System.Drawing.Size(504, 20);
             this.LABEL_RelatedContent.TabIndex = 0;
@@ -158,7 +158,7 @@
             // 
             this.LABEL_Version.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.LABEL_Version.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LABEL_Version.Location = new System.Drawing.Point(10, 91);
+            this.LABEL_Version.Location = new System.Drawing.Point(65, 91);
             this.LABEL_Version.Name = "LABEL_Version";
             this.LABEL_Version.Size = new System.Drawing.Size(504, 40);
             this.LABEL_Version.TabIndex = 8;
@@ -169,7 +169,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(524, 361);
+            this.ClientSize = new System.Drawing.Size(634, 461);
             this.Controls.Add(this.LABEL_Version);
             this.Controls.Add(this.LABEL_RelatedContent);
             this.Controls.Add(this.LINK_GitHub_PointlessMaker);

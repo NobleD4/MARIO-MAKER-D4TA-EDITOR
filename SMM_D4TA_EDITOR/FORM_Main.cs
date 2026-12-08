@@ -237,7 +237,7 @@ namespace SMM_D4TA_EDITOR
                     );
                     UIstate(true);
                 }
-                else if (Path.GetExtension(currentFilePath) == ".bcd")
+                else if (Path.GetExtension(currentFilePath) == ".bcd" || tmpfileBytes.Length == 0x5C000)
                 {
                     if (tmpfileBytes.Length == 0x5C000) //If is encrypted
                     {
@@ -254,11 +254,12 @@ namespace SMM_D4TA_EDITOR
                         ref NUMERIC_CourseTimer,
                         ref NUMERIC_CourseYear, ref NUMERIC_CourseMonth, ref NUMERIC_CourseDay,
                         ref NUMERIC_CourseHour, ref NUMERIC_CourseMinute,
+                        ref NUMERIC_Physics_Settings,
                         ref NUMERIC_ClearCheckAttempts,
                         ref NUMERIC_ClearCheckTime,
                         ref TB_CourseIDsuffix1, ref TB_CourseIDsuffix2, ref TB_CourseIDsuffix3,
                         ref ComboBox_GameVersion_ClearCheck,
-                        ref ComboBox_Style_Settings,
+                        ref TB_Style_Settings,
                         ref TB_CourseName,
                         ref TB_CourseDescription
                     );
@@ -301,7 +302,11 @@ namespace SMM_D4TA_EDITOR
             }
             else if (Path.GetExtension(currentFilePath) == ".bcd")
             {
-                WriteSMM2Course(ref tmpfileBytes);
+                WriteSMM2Course(ref tmpfileBytes, ref NUMERIC_CourseTimer,
+                    ref NUMERIC_CourseYear, ref NUMERIC_CourseMonth, ref NUMERIC_CourseDay,
+                    ref NUMERIC_CourseHour, ref NUMERIC_CourseMinute,
+                    ref NUMERIC_Physics_Settings
+                );
                 EncryptSMM2Course(ref tmpfileBytes);
             }
 

@@ -10,6 +10,7 @@ To download the latest version check [GitHub Release page](https://github.com/No
 - MammaMiaTeam & Dirbaio - [NSMB-Editor (Language settings)](https://github.com/MammaMiaTeam/NSMB-Editor)
 - just_add_a_3 - [SMM1 Uploading Errors](https://pastebin.com/y3Xnsm6S)
 - HerobrineTV - [SMM1-Level-Downloader](https://github.com/HerobrineTV/SMM1-Level-Downloader)
+- ErdbeerbaerLP - [SMMDB Pretendo Website](https://github.com/ErdbeerbaerLP/SMMDB)
 - Aboood40091 - [PointlessMaker (SMM1 Level Editor)](https://github.com/aboood40091/PointlessMaker)
 - RoadrunnerWMC - [MetaMaker (SMM1 Level Editor)](https://github.com/RoadrunnerWMC/Metamaker)
 - kinnay - [NintendoClients (SMM1 Access Key)](https://github.com/kinnay/NintendoClients/wiki/Data-Store-Codes#super-mario-maker)

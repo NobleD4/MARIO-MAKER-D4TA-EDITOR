@@ -3,8 +3,8 @@
     public static class VersionControl
     {
         public const int MajorUpdate = 0;
-        public const int MinorUpdate = 3;
-        public const int PatchUpdate = 1;
+        public const int MinorUpdate = 4;
+        public const int PatchUpdate = 0;
 
         public static string GetString()
         {

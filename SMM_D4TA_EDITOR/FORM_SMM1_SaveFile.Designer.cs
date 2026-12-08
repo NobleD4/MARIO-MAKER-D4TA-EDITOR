@@ -34,6 +34,7 @@
             this.BUTTON_ASC_Sort = new System.Windows.Forms.Button();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.ToolStripMenuItem_SelectFile = new System.Windows.Forms.ToolStripMenuItem();
+            this.ToolStripMenuItem_CompareSaveFiles = new System.Windows.Forms.ToolStripMenuItem();
             this.OpenFileDialog_datFile = new System.Windows.Forms.OpenFileDialog();
             this.BUTTON_RemoveCourse = new System.Windows.Forms.Button();
             this.CHECKLISTBOX_ItemsOrder = new System.Windows.Forms.CheckedListBox();
@@ -65,7 +66,6 @@
             this.GroupBox_SortCoursebot = new System.Windows.Forms.GroupBox();
             this.RADIO_SortBySlot = new System.Windows.Forms.RadioButton();
             this.RADIO_SortByCourseNumber = new System.Windows.Forms.RadioButton();
-            this.ToolStripMenuItem_CompareSaveFiles = new System.Windows.Forms.ToolStripMenuItem();
             this.OpenFileDialog_Save1 = new System.Windows.Forms.OpenFileDialog();
             this.OpenFileDialog_Save2 = new System.Windows.Forms.OpenFileDialog();
             this.menuStrip1.SuspendLayout();
@@ -117,7 +117,7 @@
             this.ToolStripMenuItem_CompareSaveFiles});
             this.menuStrip1.Location = new System.Drawing.Point(0, 24);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(524, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(634, 24);
             this.menuStrip1.TabIndex = 4;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -127,6 +127,13 @@
             this.ToolStripMenuItem_SelectFile.Size = new System.Drawing.Size(53, 20);
             this.ToolStripMenuItem_SelectFile.Text = "<File>";
             this.ToolStripMenuItem_SelectFile.Click += new System.EventHandler(this.ToolStripMenuItem_SelectFile_Click);
+            // 
+            // ToolStripMenuItem_CompareSaveFiles
+            // 
+            this.ToolStripMenuItem_CompareSaveFiles.Name = "ToolStripMenuItem_CompareSaveFiles";
+            this.ToolStripMenuItem_CompareSaveFiles.Size = new System.Drawing.Size(135, 20);
+            this.ToolStripMenuItem_CompareSaveFiles.Text = "<Compare Save files>";
+            this.ToolStripMenuItem_CompareSaveFiles.Click += new System.EventHandler(this.ToolStripMenuItem_CompareSaveFiles_Click);
             // 
             // OpenFileDialog_datFile
             // 
@@ -402,7 +409,7 @@
             // BUTTON_SaveFile
             // 
             this.BUTTON_SaveFile.Enabled = false;
-            this.BUTTON_SaveFile.Location = new System.Drawing.Point(412, 326);
+            this.BUTTON_SaveFile.Location = new System.Drawing.Point(522, 426);
             this.BUTTON_SaveFile.Name = "BUTTON_SaveFile";
             this.BUTTON_SaveFile.Size = new System.Drawing.Size(100, 23);
             this.BUTTON_SaveFile.TabIndex = 11;
@@ -413,7 +420,7 @@
             // BUTTON_Cancel
             // 
             this.BUTTON_Cancel.Enabled = false;
-            this.BUTTON_Cancel.Location = new System.Drawing.Point(331, 326);
+            this.BUTTON_Cancel.Location = new System.Drawing.Point(441, 426);
             this.BUTTON_Cancel.Name = "BUTTON_Cancel";
             this.BUTTON_Cancel.Size = new System.Drawing.Size(75, 23);
             this.BUTTON_Cancel.TabIndex = 10;
@@ -467,13 +474,6 @@
             this.RADIO_SortByCourseNumber.Text = "<Course number>";
             this.RADIO_SortByCourseNumber.UseVisualStyleBackColor = true;
             // 
-            // ToolStripMenuItem_CompareSaveFiles
-            // 
-            this.ToolStripMenuItem_CompareSaveFiles.Name = "ToolStripMenuItem_CompareSaveFiles";
-            this.ToolStripMenuItem_CompareSaveFiles.Size = new System.Drawing.Size(135, 20);
-            this.ToolStripMenuItem_CompareSaveFiles.Text = "<Compare Save files>";
-            this.ToolStripMenuItem_CompareSaveFiles.Click += new System.EventHandler(this.ToolStripMenuItem_CompareSaveFiles_Click);
-            // 
             // OpenFileDialog_Save1
             // 
             this.OpenFileDialog_Save1.Filter = "File|*.dat";
@@ -486,7 +486,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(524, 361);
+            this.ClientSize = new System.Drawing.Size(634, 461);
             this.Controls.Add(this.GroupBox_SortCoursebot);
             this.Controls.Add(this.BUTTON_ConfirmSort);
             this.Controls.Add(this.GroupBox_GamePad3DAudio);
