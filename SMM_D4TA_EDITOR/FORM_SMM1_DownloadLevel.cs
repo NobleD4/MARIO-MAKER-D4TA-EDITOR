@@ -34,6 +34,7 @@ namespace SMM_D4TA_EDITOR
         private CONTROLLER_PretendoLevelDownloader ControllerPretendoLevelDownloader;
 
         byte SearchPageNUM = 1;
+        byte isPretendo = 0;
 
         private async void FORM_SMM1_DownloadLevel_Load(object sender, EventArgs e)
         {
@@ -58,6 +59,7 @@ namespace SMM_D4TA_EDITOR
         {
             if (ComboBox_ServerSearch.SelectedIndex == 0)
             {
+                isPretendo = 0;
                 ComboBox_FilterSearch.Items.Clear();
                 ComboBox_FilterSearch.Items.AddRange(LanguageManager.GetList("ComboBox_SMM1Filter").ToArray());
                 ComboBox_FilterSearch.SelectedIndex = 0;
@@ -66,6 +68,7 @@ namespace SMM_D4TA_EDITOR
             }
             else
             {
+                isPretendo = 1;
                 ComboBox_FilterSearch.Items.Clear();
                 ComboBox_FilterSearch.Items.AddRange(LanguageManager.GetList("ComboBox_PretendoFilter").ToArray());
                 ComboBox_FilterSearch.SelectedIndex = 0;
@@ -140,7 +143,7 @@ namespace SMM_D4TA_EDITOR
 
             foreach (var level in levels)
             {
-                DataGridView_LevelResults.Rows.Add(
+                int rowIndex = DataGridView_LevelResults.Rows.Add(
                     isNBD4Profile(level.creator),
                     level.name,
                     level.stars,
@@ -149,6 +152,7 @@ namespace SMM_D4TA_EDITOR
                     FormatCourseID(level.levelid),
                     level.creatorid
                 );
+                DataGridView_LevelResults.Rows[rowIndex].Tag = level;
             }
         }
 
@@ -173,7 +177,7 @@ namespace SMM_D4TA_EDITOR
 
             foreach (var level in levels)
             {
-                DataGridView_LevelResults.Rows.Add(
+                int rowIndex = DataGridView_LevelResults.Rows.Add(
                     level.pnid,
                     level.name,
                     level.stars,
@@ -182,6 +186,7 @@ namespace SMM_D4TA_EDITOR
                     FormatCourseID(level.levelid),
                     level.ownerid
                 );
+                DataGridView_LevelResults.Rows[rowIndex].Tag = level;
             }
         }
 
@@ -377,25 +382,61 @@ namespace SMM_D4TA_EDITOR
                 return;
             }
 
-            var level = (MODEL_LevelDownloaderSMM1)row.Tag;
+            ILevelDownloader i_level; //Interface to not duplicating the code, i_level is for "interface level", the level object that could be any of both existing models
 
-            if (level == null)
+            if (isPretendo != 0)
+            {
+                i_level = (MODEL_PretendoLevelDownloader)row.Tag;
+            }
+            else
+            {
+                i_level = (MODEL_LevelDownloaderSMM1)row.Tag;
+            }
+
+            if (i_level == null)
             {
                 string text = LanguageManager.Get("FORM_LevelDownloader", "msgNotFound");
                 MessageBox.Show(text);
                 return;
             }
 
-            if (SaveFileDialog_SMM1Level.ShowDialog() == DialogResult.OK)
-            {
-                //I added an extension to avoid errors at the part of the code which creates a folder with exactly the same name
-                await ControllerLevelDownloaderSMM1.DownloadLevel(level, SaveFileDialog_SMM1Level.FileName + ".tmp", CHECK_DecompressASH0.Checked);
+            if (isPretendo != 0) {
+                string fileName = await ControllerPretendoLevelDownloader.GetPretendoFileName(i_level);
+                SaveFileDialog_SMM1Level.FileName = fileName;
 
-                if (CHECK_DownloadMii.Checked) {
-                    var MiiData = await ControllerMiiData.GetMiiDataFromLevel(level.creator);
-                    await DownloadMiiForLevel(level.levelid, MiiData.data, SaveFileDialog_SMM1Level.FileName);
+                if (SaveFileDialog_SMM1Level.ShowDialog() != DialogResult.OK) return;
+                await ControllerPretendoLevelDownloader.DownloadLevelPretendo(i_level, SaveFileDialog_SMM1Level.FileName);
+            }
+            else {
+                string fileName = await ControllerLevelDownloaderSMM1.GetWebArchiveFileName(i_level);
+                SaveFileDialog_SMM1Level.FileName = fileName;
+
+                if (SaveFileDialog_SMM1Level.ShowDialog() != DialogResult.OK) return;
+                //I added an extension to avoid errors at the part of the code which creates a folder with exactly the same name
+                await ControllerLevelDownloaderSMM1.DownloadLevelWebArchive(i_level, SaveFileDialog_SMM1Level.FileName + ".tmp", CHECK_DecompressASH0.Checked);
+            }
+
+            if (CHECK_DownloadMii.Checked)
+            {
+                if (isPretendo != 0 || i_level.CreatorMiiData == null) //Since Level Downloader API got updated, I don't need to download the Mii data from Mii Renderer at all
+                {
+                    var MiiData = await ControllerMiiData.GetMiiDataFromLevel(isPretendo, i_level.Creator);
+                    await DownloadMiiForLevel(i_level.LevelId, MiiData.data, SaveFileDialog_SMM1Level.FileName);
+                }
+                else
+                {
+                    await DownloadMiiForLevel(i_level.LevelId, i_level.CreatorMiiData, SaveFileDialog_SMM1Level.FileName);
                 }
             }
+            
+        }
+
+        public interface ILevelDownloader
+        {
+            string Url { get; }
+            int LevelId { get; }
+            string Creator { get; }
+            string CreatorMiiData { get; }
         }
 
         private void BUTTON_CopyID_Click(object sender, EventArgs e)

@@ -8,12 +8,18 @@ using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static SMM_D4TA_EDITOR.FORM_SMM1_DownloadLevel;
 using static SMM_D4TA_EDITOR.SMM1FileFormats;
 
 namespace SMM_D4TA_EDITOR
 {
-    public class MODEL_LevelDownloaderSMM1
+    public class MODEL_LevelDownloaderSMM1 : ILevelDownloader
     {
+        public string Url => url;
+        public int LevelId => levelid;
+        public string Creator => creator;
+        public string CreatorMiiData => creator_mii_data;
+
         public string url { get; set; }
         public string name { get; set; }
         public string creator { get; set; }
@@ -26,8 +32,12 @@ namespace SMM_D4TA_EDITOR
         public DateTime uploadTime { get; set; }
         public string world_record_ms { get; set; } //Sometimes the API throws "null" here, but Int32 doesn't knows what is "null"
         public string world_record_holder_nnid { get; set; }
-        public int stars { get; set; }
+        public string world_record_best_time_player_mii_data { get; set; }
+        public string creator_mii_data { get; set; }
+        public uint downloads { get; set; }
+        public uint stars { get; set; }
     }
+
     public class ERROR_LevelDownloaderSMM1
     {
         public string error { get; set; }
@@ -182,9 +192,25 @@ namespace SMM_D4TA_EDITOR
             return -1;
         }
 
-        public async Task DownloadLevel(MODEL_LevelDownloaderSMM1 level, string outputPath, bool DecompressASH0)
+        public async Task<string> GetWebArchiveFileName(ILevelDownloader level) //I wonder if should I create a function because I'm doing the same at PretendoLevelDownloaderSMM1.cs
         {
-            string timestamp = await GetArchiveTimestamp(level.url);
+            string timestamp = await GetArchiveTimestamp(level.Url);
+
+            string archiveUrl = $"https://web.archive.org/web/{timestamp}if_/{level.Url}";
+
+            var request = new HttpRequestMessage(HttpMethod.Head, archiveUrl);
+            var response = await client.SendAsync(request);
+            response.EnsureSuccessStatusCode();
+
+            string fileName = response.Content.Headers.ContentDisposition?.FileNameStar ?? response.Content.Headers.ContentDisposition?.FileName;
+            if (string.IsNullOrWhiteSpace(fileName)) fileName = $"{level.LevelId}"; //If there's no suggested FileName
+            return Path.GetFileName(fileName.Trim('"'));
+
+        }
+
+        public async Task DownloadLevelWebArchive(ILevelDownloader level, string outputPath, bool DecompressASH0)
+        {
+            string timestamp = await GetArchiveTimestamp(level.Url);
 
             if (string.IsNullOrEmpty(timestamp))
             {
@@ -193,9 +219,9 @@ namespace SMM_D4TA_EDITOR
                 return;
             }
 
-            string archiveUrl = $"https://web.archive.org/web/{timestamp}if_/{level.url}";
+            string archiveUrl = $"https://web.archive.org/web/{timestamp}if_/{level.Url}";
 
-            string fileName = Path.GetFileName(new Uri(level.url).AbsolutePath);
+            string fileName = Path.GetFileName(new Uri(level.Url).AbsolutePath);
 
             var response = await client.GetAsync(archiveUrl);
             response.EnsureSuccessStatusCode();

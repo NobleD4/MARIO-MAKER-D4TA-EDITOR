@@ -51,9 +51,10 @@ namespace SMM_D4TA_EDITOR
             }
         }
 
-        public async Task<MODEL_MiiData> GetMiiDataFromLevel(string NNID)
+        //isPretendo: 0 = Nintendo Network, 1 = Pretendo Network
+        public async Task<MODEL_MiiData> GetMiiDataFromLevel(byte isPretendo, string NNID) //string could be NNID or PNID, idk how to call that variable
         {
-            var request = new HttpRequestMessage(HttpMethod.Get, API_SMM1_Mii + "mii_data/" + NNID);
+            var request = new HttpRequestMessage(HttpMethod.Get, API_SMM1_Mii + "mii_data/" + NNID + $"?api_id={isPretendo}");
 
             var response = await client.SendAsync(request);
             if (!response.IsSuccessStatusCode)
