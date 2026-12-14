@@ -16,6 +16,7 @@ namespace SMM_D4TA_EDITOR
     public class MODEL_PretendoLevelDownloader : ILevelDownloader
     {
         public string Url => null;
+        public string LevelName => name;
         public int LevelId => levelid;
         public string Creator => pnid;
         public string CreatorMiiData => null;
@@ -117,22 +118,13 @@ namespace SMM_D4TA_EDITOR
             }
         }
 
-        public async Task DownloadLevelPretendo(ILevelDownloader level, Func<string, string> getOutputPath)
+        public async Task DownloadLevelPretendo(ILevelDownloader level, string outputPath)
         {
             string downloadUrl = $"https://smm.pretendo.zip/course/{level.LevelId}/download";
 
             using (var response = await client.GetAsync(downloadUrl, HttpCompletionOption.ResponseHeadersRead))
             {
                 response.EnsureSuccessStatusCode();
-
-                //1. Get file name
-                string fileName = response.Content.Headers.ContentDisposition?.FileNameStar ?? response.Content.Headers.ContentDisposition?.FileName;
-                if (string.IsNullOrWhiteSpace(fileName)) fileName = $"{level.LevelId}.zip"; //If there's no suggested FileName (FileNameStar)
-                fileName = Path.GetFileName(fileName.Trim('"'));
-
-                //2. Save path form request
-                string outputPath = getOutputPath(fileName);
-                if (string.IsNullOrWhiteSpace(outputPath)) return;
 
                 //3. Download Pretendo level
                 byte[] fileBytes = await response.Content.ReadAsByteArrayAsync();

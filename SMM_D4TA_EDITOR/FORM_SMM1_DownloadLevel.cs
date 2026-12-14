@@ -11,6 +11,7 @@ using System.Net;
 using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -400,20 +401,19 @@ namespace SMM_D4TA_EDITOR
                 return;
             }
 
+            //I'm not going to allow invalid chars for the suggestion
+            string LevelTitle = Regex.Replace(i_level.LevelName, $"[{Regex.Escape(new string(Path.GetInvalidFileNameChars()))}]", "").Trim();
+            
             if (isPretendo != 0) {
-                await ControllerPretendoLevelDownloader.DownloadLevelPretendo(i_level, fileName => {
-                    SaveFileDialog_SMM1Level.FileName = fileName;
-
-                    if (SaveFileDialog_SMM1Level.ShowDialog() == DialogResult.OK) return SaveFileDialog_SMM1Level.FileName;
-                    return null;
-                });
+                SaveFileDialog_SMM1Level.FileName = "[" + i_level.LevelId.ToString() + "] " + LevelTitle + ".zip"; //This is the suggested name for the file Pretendo Network
+                if (SaveFileDialog_SMM1Level.ShowDialog() != DialogResult.OK) return;
+                await ControllerPretendoLevelDownloader.DownloadLevelPretendo(i_level, SaveFileDialog_SMM1Level.FileName);
             }
             else {
-                await ControllerLevelDownloaderSMM1.DownloadLevelWebArchive(i_level, fileName => {
-                    SaveFileDialog_SMM1Level.FileName = fileName;
-                    if (SaveFileDialog_SMM1Level.ShowDialog() == DialogResult.OK) return SaveFileDialog_SMM1Level.FileName + ".tmp"; //I added an extension to avoid errors at the part of the code which creates a folder with exactly the same name
-                    return null;
-                }, CHECK_DecompressASH0.Checked);
+                SaveFileDialog_SMM1Level.FileName = "[" + i_level.LevelId.ToString() + "] " + LevelTitle; //This is also the suggested name for the file Nintendo Network
+                if (SaveFileDialog_SMM1Level.ShowDialog() != DialogResult.OK) return;
+                //I added an extension to avoid errors at the part of the code which creates a folder with exactly the same name
+                await ControllerLevelDownloaderSMM1.DownloadLevelWebArchive(i_level, SaveFileDialog_SMM1Level.FileName + ".tmp", CHECK_DecompressASH0.Checked);
             }
 
             if (CHECK_DownloadMii.Checked)
@@ -434,6 +434,7 @@ namespace SMM_D4TA_EDITOR
         public interface ILevelDownloader
         {
             string Url { get; }
+            string LevelName { get; }
             int LevelId { get; }
             string Creator { get; }
             string CreatorMiiData { get; }

@@ -16,6 +16,7 @@ namespace SMM_D4TA_EDITOR
     public class MODEL_LevelDownloaderSMM1 : ILevelDownloader
     {
         public string Url => url;
+        public string LevelName => name;
         public int LevelId => levelid;
         public string Creator => creator;
         public string CreatorMiiData => creator_mii_data;
@@ -192,7 +193,7 @@ namespace SMM_D4TA_EDITOR
             return -1;
         }
 
-        public async Task DownloadLevelWebArchive(ILevelDownloader level, Func<string, string> getOutputPath, bool DecompressASH0)
+        public async Task DownloadLevelWebArchive(ILevelDownloader level, string outputPath, bool DecompressASH0)
         {
             string timestamp = await GetArchiveTimestamp(level.Url);
             string archiveUrl = $"https://web.archive.org/web/{timestamp}if_/{level.Url}";
@@ -208,24 +209,15 @@ namespace SMM_D4TA_EDITOR
             {
                 response.EnsureSuccessStatusCode();
 
-                //1. Get file name
-                string fileName = response.Content.Headers.ContentDisposition?.FileNameStar ?? response.Content.Headers.ContentDisposition?.FileName;
-                if (string.IsNullOrWhiteSpace(fileName)) fileName = $"{level.LevelId}"; //If there's no suggested FileName (FileNameStar)
-                fileName = Path.GetFileName(fileName.Trim('"'));
-
-                //2. Save path form request
-                string outputPath = getOutputPath(fileName);
-                if (string.IsNullOrWhiteSpace(outputPath)) return;
-
-                //3. Download ASH0
+                //1. Download ASH0
                 byte[] fileBytes = await response.Content.ReadAsByteArrayAsync();
 
-                //4. Save
+                //2. Save
                 File.WriteAllBytes(outputPath, fileBytes);
 
                 if (DecompressASH0)
                 {
-                    //5. Create a new directory with the same name without extension
+                    //3. Create a new directory with the same name without extension
                     string folderPath = Path.Combine(
                         Path.GetDirectoryName(outputPath),
                         Path.GetFileNameWithoutExtension(outputPath)
@@ -233,7 +225,7 @@ namespace SMM_D4TA_EDITOR
 
                     Directory.CreateDirectory(folderPath);
 
-                    //6. SPLIT
+                    //4. SPLIT
                     var parts = SplitAshFile(fileBytes);
 
                     string[] partNamesFirst = {
@@ -250,14 +242,14 @@ namespace SMM_D4TA_EDITOR
                         "thumbnail1.tnl"
                     };
 
-                    //7. Save parts
+                    //5. Save parts
                     for (int i = 0; i < parts.Count && i < partNamesFirst.Length; i++)
                     {
                         string path = Path.Combine(folderPath, partNamesFirst[i]);
                         File.WriteAllBytes(path, parts[i]);
                     }
 
-                    //8. Execute ASH Extractor
+                    //6. Execute ASH Extractor
                     for (int i = 0; i < partNamesFirst.Length; i++)
                     {
                         string inputPath = Path.Combine(folderPath, partNamesFirst[i]);
@@ -282,10 +274,10 @@ namespace SMM_D4TA_EDITOR
                         }
                     }
 
-                    //9. Create sound.bwv
+                    //7. Create sound.bwv
                     CreateSoundbwvFile(Path.Combine(folderPath, "sound.bwv"));
 
-                    //10. Clear status to uncleared
+                    //8. Clear status to uncleared
                     string file1 = Path.Combine(folderPath, "course_data.cdt");
                     string file2 = Path.Combine(folderPath, "course_data_sub.cdt");
 
@@ -310,11 +302,11 @@ namespace SMM_D4TA_EDITOR
                     WriteChecksumCRC32(fileBytes1);
                     WriteChecksumCRC32(fileBytes2);
 
-                    //Save and overwrites .cdt file
+                    //9 Save and overwrites .cdt file
                     File.WriteAllBytes(file1, fileBytes1);
                     File.WriteAllBytes(file2, fileBytes2);
 
-                    //11. Delete original ASH0
+                    //10. Delete original ASH0
                     File.Delete(outputPath);
                 }
             }
