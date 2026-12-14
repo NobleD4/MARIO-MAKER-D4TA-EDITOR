@@ -117,32 +117,29 @@ namespace SMM_D4TA_EDITOR
             }
         }
 
-        public async Task<string> GetPretendoFileName(ILevelDownloader level) //I wonder if should I create a function because I'm doing the same at LevelDownloaderSMM1.cs
+        public async Task DownloadLevelPretendo(ILevelDownloader level, Func<string, string> getOutputPath)
         {
             string downloadUrl = $"https://smm.pretendo.zip/course/{level.LevelId}/download";
 
-            var request = new HttpRequestMessage(HttpMethod.Head, downloadUrl);
-            var response = await client.SendAsync(request);
-            response.EnsureSuccessStatusCode();
-            
-            string fileName = response.Content.Headers.ContentDisposition?.FileNameStar ?? response.Content.Headers.ContentDisposition?.FileName;
-            if (string.IsNullOrWhiteSpace(fileName)) fileName = $"{level.LevelId}.zip"; //If there's no suggested FileName
-            return Path.GetFileName(fileName.Trim('"'));
-            
-        }
+            using (var response = await client.GetAsync(downloadUrl, HttpCompletionOption.ResponseHeadersRead))
+            {
+                response.EnsureSuccessStatusCode();
 
-        public async Task DownloadLevelPretendo(ILevelDownloader level, string outputPath)
-        {
-            string downloadUrl = $"https://smm.pretendo.zip/course/{level.LevelId}/download";
+                //1. Get file name
+                string fileName = response.Content.Headers.ContentDisposition?.FileNameStar ?? response.Content.Headers.ContentDisposition?.FileName;
+                if (string.IsNullOrWhiteSpace(fileName)) fileName = $"{level.LevelId}.zip"; //If there's no suggested FileName (FileNameStar)
+                fileName = Path.GetFileName(fileName.Trim('"'));
 
-            var response = await client.GetAsync(downloadUrl);
-            response.EnsureSuccessStatusCode();
+                //2. Save path form request
+                string outputPath = getOutputPath(fileName);
+                if (string.IsNullOrWhiteSpace(outputPath)) return;
 
-            //1. Download Pretendo level
-            byte[] fileBytes = await response.Content.ReadAsByteArrayAsync();
+                //3. Download Pretendo level
+                byte[] fileBytes = await response.Content.ReadAsByteArrayAsync();
 
-            //2. Save Pretendo level
-            File.WriteAllBytes(outputPath, fileBytes);
+                //4. Save Pretendo level
+                File.WriteAllBytes(outputPath, fileBytes);
+            }
         }
     }
 }

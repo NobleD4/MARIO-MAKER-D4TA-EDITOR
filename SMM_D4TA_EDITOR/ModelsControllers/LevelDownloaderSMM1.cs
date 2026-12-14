@@ -192,25 +192,10 @@ namespace SMM_D4TA_EDITOR
             return -1;
         }
 
-        public async Task<string> GetWebArchiveFileName(ILevelDownloader level) //I wonder if should I create a function because I'm doing the same at PretendoLevelDownloaderSMM1.cs
+        public async Task DownloadLevelWebArchive(ILevelDownloader level, Func<string, string> getOutputPath, bool DecompressASH0)
         {
             string timestamp = await GetArchiveTimestamp(level.Url);
-
             string archiveUrl = $"https://web.archive.org/web/{timestamp}if_/{level.Url}";
-
-            var request = new HttpRequestMessage(HttpMethod.Head, archiveUrl);
-            var response = await client.SendAsync(request);
-            response.EnsureSuccessStatusCode();
-
-            string fileName = response.Content.Headers.ContentDisposition?.FileNameStar ?? response.Content.Headers.ContentDisposition?.FileName;
-            if (string.IsNullOrWhiteSpace(fileName)) fileName = $"{level.LevelId}"; //If there's no suggested FileName
-            return Path.GetFileName(fileName.Trim('"'));
-
-        }
-
-        public async Task DownloadLevelWebArchive(ILevelDownloader level, string outputPath, bool DecompressASH0)
-        {
-            string timestamp = await GetArchiveTimestamp(level.Url);
 
             if (string.IsNullOrEmpty(timestamp))
             {
@@ -219,112 +204,119 @@ namespace SMM_D4TA_EDITOR
                 return;
             }
 
-            string archiveUrl = $"https://web.archive.org/web/{timestamp}if_/{level.Url}";
-
-            string fileName = Path.GetFileName(new Uri(level.Url).AbsolutePath);
-
-            var response = await client.GetAsync(archiveUrl);
-            response.EnsureSuccessStatusCode();
-
-            //1. Download ASH0
-            byte[] fileBytes = await response.Content.ReadAsByteArrayAsync();
-
-            //2. Save
-            File.WriteAllBytes(outputPath, fileBytes);
-
-            if (DecompressASH0)
+            using (var response = await client.GetAsync(archiveUrl, HttpCompletionOption.ResponseHeadersRead))
             {
-                //3. Create a new directory with the same name without extension
-                string folderPath = Path.Combine(
-                    Path.GetDirectoryName(outputPath),
-                    Path.GetFileNameWithoutExtension(outputPath)
-                );
+                response.EnsureSuccessStatusCode();
 
-                Directory.CreateDirectory(folderPath);
+                //1. Get file name
+                string fileName = response.Content.Headers.ContentDisposition?.FileNameStar ?? response.Content.Headers.ContentDisposition?.FileName;
+                if (string.IsNullOrWhiteSpace(fileName)) fileName = $"{level.LevelId}"; //If there's no suggested FileName (FileNameStar)
+                fileName = Path.GetFileName(fileName.Trim('"'));
 
-                //4. SPLIT
-                var parts = SplitAshFile(fileBytes);
+                //2. Save path form request
+                string outputPath = getOutputPath(fileName);
+                if (string.IsNullOrWhiteSpace(outputPath)) return;
 
-                string[] partNamesFirst = {
+                //3. Download ASH0
+                byte[] fileBytes = await response.Content.ReadAsByteArrayAsync();
+
+                //4. Save
+                File.WriteAllBytes(outputPath, fileBytes);
+
+                if (DecompressASH0)
+                {
+                    //5. Create a new directory with the same name without extension
+                    string folderPath = Path.Combine(
+                        Path.GetDirectoryName(outputPath),
+                        Path.GetFileNameWithoutExtension(outputPath)
+                    );
+
+                    Directory.CreateDirectory(folderPath);
+
+                    //6. SPLIT
+                    var parts = SplitAshFile(fileBytes);
+
+                    string[] partNamesFirst = {
                         "thumbnail0",
                         "course_data",
                         "course_data_sub",
                         "thumbnail1"
                     };
 
-                string[] finalNames = {
+                    string[] finalNames = {
                         "thumbnail0.tnl",
                         "course_data.cdt",
                         "course_data_sub.cdt",
                         "thumbnail1.tnl"
                     };
 
-                //5. Save parts
-                for (int i = 0; i < parts.Count && i < partNamesFirst.Length; i++)
-                {
-                    string path = Path.Combine(folderPath, partNamesFirst[i]);
-                    File.WriteAllBytes(path, parts[i]);
-                }
-
-                //6. Execute ASH Extractor
-                for (int i = 0; i < partNamesFirst.Length; i++)
-                {
-                    string inputPath = Path.Combine(folderPath, partNamesFirst[i]);
-
-                    var process = new Process();
-                    process.StartInfo.FileName = "ASH.exe";
-                    process.StartInfo.Arguments = $"\"{inputPath}\"";
-                    process.StartInfo.CreateNoWindow = true;
-                    process.StartInfo.UseShellExecute = false;
-
-                    process.Start();
-                    process.WaitForExit();
-
-                    string arcFile = inputPath + ".arc";
-
-                    if (File.Exists(arcFile))
+                    //7. Save parts
+                    for (int i = 0; i < parts.Count && i < partNamesFirst.Length; i++)
                     {
-                        string finalPath = Path.Combine(folderPath, finalNames[i]);
-                        File.Move(arcFile, finalPath);
-
-                        File.Delete(inputPath);
+                        string path = Path.Combine(folderPath, partNamesFirst[i]);
+                        File.WriteAllBytes(path, parts[i]);
                     }
+
+                    //8. Execute ASH Extractor
+                    for (int i = 0; i < partNamesFirst.Length; i++)
+                    {
+                        string inputPath = Path.Combine(folderPath, partNamesFirst[i]);
+
+                        var process = new Process();
+                        process.StartInfo.FileName = "ASH.exe";
+                        process.StartInfo.Arguments = $"\"{inputPath}\"";
+                        process.StartInfo.CreateNoWindow = true;
+                        process.StartInfo.UseShellExecute = false;
+
+                        process.Start();
+                        process.WaitForExit();
+
+                        string arcFile = inputPath + ".arc";
+
+                        if (File.Exists(arcFile))
+                        {
+                            string finalPath = Path.Combine(folderPath, finalNames[i]);
+                            File.Move(arcFile, finalPath);
+
+                            File.Delete(inputPath);
+                        }
+                    }
+
+                    //9. Create sound.bwv
+                    CreateSoundbwvFile(Path.Combine(folderPath, "sound.bwv"));
+
+                    //10. Clear status to uncleared
+                    string file1 = Path.Combine(folderPath, "course_data.cdt");
+                    string file2 = Path.Combine(folderPath, "course_data_sub.cdt");
+
+                    if (!File.Exists(file1) || !File.Exists(file2))
+                    {
+                        string text = LanguageManager.Get("FORM_LevelDownloader", "msgCourseDataFileNotFound");
+                        MessageBox.Show(text);
+                        return;
+                    }
+
+                    byte[] fileBytes1 = File.ReadAllBytes(file1);
+                    byte[] fileBytes2 = File.ReadAllBytes(file2);
+
+                    //Not uploaded
+                    fileBytes1[UploadedCourseOffset] = 0x00;
+                    fileBytes2[UploadedCourseOffset] = 0x00;
+
+                    //Uncleared
+                    fileBytes1[ClearCheckOffset] = 0x00;
+                    fileBytes2[ClearCheckOffset] = 0x00;
+
+                    WriteChecksumCRC32(fileBytes1);
+                    WriteChecksumCRC32(fileBytes2);
+
+                    //Save and overwrites .cdt file
+                    File.WriteAllBytes(file1, fileBytes1);
+                    File.WriteAllBytes(file2, fileBytes2);
+
+                    //11. Delete original ASH0
+                    File.Delete(outputPath);
                 }
-
-                //7. Create sound.bwv
-                CreateSoundbwvFile(Path.Combine(folderPath, "sound.bwv"));
-
-                //8. Clear status to uncleared
-                string file1 = Path.Combine(folderPath, "course_data.cdt");
-                string file2 = Path.Combine(folderPath, "course_data_sub.cdt");
-
-                if (!File.Exists(file1) || !File.Exists(file2))
-                {
-                    string text = LanguageManager.Get("FORM_LevelDownloader", "msgCourseDataFileNotFound");
-                    MessageBox.Show(text);
-                    return;
-                }
-
-                byte[] fileBytes1 = File.ReadAllBytes(file1);
-                byte[] fileBytes2 = File.ReadAllBytes(file2);
-
-                //Not uploaded
-                fileBytes1[UploadedCourseOffset] = 0x00;
-                fileBytes2[UploadedCourseOffset] = 0x00;
-
-                //Uncleared
-                fileBytes1[ClearCheckOffset] = 0x00;
-                fileBytes2[ClearCheckOffset] = 0x00;
-
-                WriteChecksumCRC32(fileBytes1);
-                WriteChecksumCRC32(fileBytes2);
-
-                //Save and overwrites .cdt file
-                File.WriteAllBytes(file1, fileBytes1);
-                File.WriteAllBytes(file2, fileBytes2);
-
-                //9. Delete original ASH0
-                File.Delete(outputPath);
             }
 
             string caption = LanguageManager.Get("FORM_LevelDownloader", "msgLvlDownloadedSuccess");

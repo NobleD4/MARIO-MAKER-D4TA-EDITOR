@@ -401,19 +401,19 @@ namespace SMM_D4TA_EDITOR
             }
 
             if (isPretendo != 0) {
-                string fileName = await ControllerPretendoLevelDownloader.GetPretendoFileName(i_level);
-                SaveFileDialog_SMM1Level.FileName = fileName;
+                await ControllerPretendoLevelDownloader.DownloadLevelPretendo(i_level, fileName => {
+                    SaveFileDialog_SMM1Level.FileName = fileName;
 
-                if (SaveFileDialog_SMM1Level.ShowDialog() != DialogResult.OK) return;
-                await ControllerPretendoLevelDownloader.DownloadLevelPretendo(i_level, SaveFileDialog_SMM1Level.FileName);
+                    if (SaveFileDialog_SMM1Level.ShowDialog() == DialogResult.OK) return SaveFileDialog_SMM1Level.FileName;
+                    return null;
+                });
             }
             else {
-                string fileName = await ControllerLevelDownloaderSMM1.GetWebArchiveFileName(i_level);
-                SaveFileDialog_SMM1Level.FileName = fileName;
-
-                if (SaveFileDialog_SMM1Level.ShowDialog() != DialogResult.OK) return;
-                //I added an extension to avoid errors at the part of the code which creates a folder with exactly the same name
-                await ControllerLevelDownloaderSMM1.DownloadLevelWebArchive(i_level, SaveFileDialog_SMM1Level.FileName + ".tmp", CHECK_DecompressASH0.Checked);
+                await ControllerLevelDownloaderSMM1.DownloadLevelWebArchive(i_level, fileName => {
+                    SaveFileDialog_SMM1Level.FileName = fileName;
+                    if (SaveFileDialog_SMM1Level.ShowDialog() == DialogResult.OK) return SaveFileDialog_SMM1Level.FileName + ".tmp"; //I added an extension to avoid errors at the part of the code which creates a folder with exactly the same name
+                    return null;
+                }, CHECK_DecompressASH0.Checked);
             }
 
             if (CHECK_DownloadMii.Checked)
