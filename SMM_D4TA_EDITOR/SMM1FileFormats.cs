@@ -427,5 +427,18 @@ namespace SMM_D4TA_EDITOR
                 return objectID;
             }
         }
+
+        //A "sound.bwv" file halways as only the first 4 bytes filled with the same thing, so I don't need a whole "sound.bwv" file to copy and paste to downloaded level
+        //After writing header, this function fill with zeros skiping directly to the end
+        public static void CreateSoundbwvFile(string outputPath)
+        {
+            using (var fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+            {
+                fs.Write(new byte[] { 0x76, 0x24, 0x6A, 0xAE }, 0, 4);
+
+                //Size of "sound.bwv" is 0xD808
+                fs.SetLength(0xD808);
+            }
+        }
     }
 }

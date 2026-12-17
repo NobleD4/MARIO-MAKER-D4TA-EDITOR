@@ -257,6 +257,52 @@ namespace SMM_D4TA_EDITOR
                 if (!SMM1_LvlTxtSearch.All(char.IsDigit))
                 SMM1_LvlTxtSearch = Convert.ToInt32(SMM1_LvlTxtSearch, 16).ToString();
             }
+
+            dynamic levels;
+
+            if (coursename == 1)
+            {
+                levels = await ControllerPretendoLevelDownloader.PRETENDO_GetLevels(SMM1_LvlTxtSearch, null, null, null, pageNUM, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+            }
+            else if (courseid == 1)
+            {
+                levels = await ControllerPretendoLevelDownloader.PRETENDO_GetLevelByID(SMM1_LvlTxtSearch);
+                if (DataGridView_LevelResults.Rows.Count <= 0) InitializeSMM1LevelResultsGrid();
+            }
+            else if (creatorname == 1)
+            {
+                levels = await ControllerPretendoLevelDownloader.PRETENDO_GetLevels(null, null, SMM1_LvlTxtSearch, null, pageNUM, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+            }
+            else if (creatorid == 1)
+            {
+                levels = await ControllerPretendoLevelDownloader.PRETENDO_GetLevels(null, null, null, SMM1_LvlTxtSearch, pageNUM, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+            }
+            else
+            {
+                levels = await ControllerPretendoLevelDownloader.PRETENDO_GetLevels(SMM1_LvlTxtSearch, null, null, null, pageNUM, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+            }
+
+            if (levels == null || levels.Count == 0)
+            {
+                string text = LanguageManager.Get("FORM_LevelDownloader", "msgNotFound");
+                MessageBox.Show(text);
+                return;
+            }
+
+            foreach (var level in levels)
+            {
+                int rowIndex = DataGridView_LevelResults.Rows.Add(
+                    level.pnid,
+                    level.name,
+                    level.stars,
+                    level.best_clear_pnid,
+                    level.clear_rate + "%" + " " + level.clears + "/" + level.attempts,
+                    FormatCourseID(level.levelid),
+                    level.ownerid
+                );
+
+                DataGridView_LevelResults.Rows[rowIndex].Tag = level;
+            }
         }
 
         private void BUTTON_SearchRandom_Click(object sender, EventArgs e)
@@ -316,6 +362,25 @@ namespace SMM_D4TA_EDITOR
                     SMM1_GetLvlsSearch(Uri.EscapeDataString(TB_LevelSearch.Text), SearchPageNUM, 0, 0, 0, 1, 1);
                 }
             }
+            else
+            {
+                if (ComboBox_FilterSearch.SelectedIndex == 0)
+                {
+                    PRETENDO_GetLvlsSearch(Uri.EscapeDataString(TB_LevelSearch.Text), SearchPageNUM, 1, 0, 0, 0);
+                }
+                else if (ComboBox_FilterSearch.SelectedIndex == 1)
+                {
+                    PRETENDO_GetLvlsSearch(Uri.EscapeDataString(TB_LevelSearch.Text), SearchPageNUM, 0, 1, 0, 0);
+                }
+                else if (ComboBox_FilterSearch.SelectedIndex == 2)
+                {
+                    PRETENDO_GetLvlsSearch(Uri.EscapeDataString(TB_LevelSearch.Text), SearchPageNUM, 0, 0, 1, 0);
+                }
+                else if (ComboBox_FilterSearch.SelectedIndex == 3)
+                {
+                    PRETENDO_GetLvlsSearch(Uri.EscapeDataString(TB_LevelSearch.Text), SearchPageNUM, 0, 0, 0, 1);
+                }
+            }
         }
 
         private void InitializeSMM1LevelResultsGrid()
@@ -367,7 +432,8 @@ namespace SMM_D4TA_EDITOR
 
         private void BUTTON_Search_Click(object sender, EventArgs e)
         {
-            SearchPageNUM = 1;
+            if (isPretendo != 0) SearchPageNUM = 0;
+            else SearchPageNUM = 1;
             TB_DisplayPage.Text = SearchPageNUM.ToString();
             SearchSMM1Levels();
         }
@@ -405,9 +471,9 @@ namespace SMM_D4TA_EDITOR
             string LevelTitle = Regex.Replace(i_level.LevelName, $"[{Regex.Escape(new string(Path.GetInvalidFileNameChars()))}]", "").Trim();
             
             if (isPretendo != 0) {
-                SaveFileDialog_SMM1Level.FileName = "[" + i_level.LevelId.ToString() + "] " + LevelTitle + ".zip"; //This is the suggested name for the file Pretendo Network
+                SaveFileDialog_SMM1Level.FileName = "[" + i_level.LevelId.ToString() + "] " + LevelTitle; //This is the suggested name for the file Pretendo Network
                 if (SaveFileDialog_SMM1Level.ShowDialog() != DialogResult.OK) return;
-                await ControllerPretendoLevelDownloader.DownloadLevelPretendo(i_level, SaveFileDialog_SMM1Level.FileName);
+                await ControllerPretendoLevelDownloader.DownloadLevelPretendo(i_level, SaveFileDialog_SMM1Level.FileName + ".zip", CHECK_DecompressASH0.Checked); //Same thing for this extension as below
             }
             else {
                 SaveFileDialog_SMM1Level.FileName = "[" + i_level.LevelId.ToString() + "] " + LevelTitle; //This is also the suggested name for the file Nintendo Network
@@ -421,7 +487,7 @@ namespace SMM_D4TA_EDITOR
                 if (isPretendo != 0 || i_level.CreatorMiiData == null) //Since Level Downloader API got updated, I don't need to download the Mii data from Mii Renderer at all
                 {
                     var MiiData = await ControllerMiiData.GetMiiDataFromLevel(isPretendo, i_level.Creator);
-                    await DownloadMiiForLevel(i_level.LevelId, MiiData.data, SaveFileDialog_SMM1Level.FileName);
+                    await DownloadMiiForLevel(i_level.LevelId, MiiData.data, SaveFileDialog_SMM1Level.FileName); //TO DO: I'm passing correctly the MiiData result from HerobrineTV API, but Convert.FromBase64String is not enough yet to get the actual 96 Bytes
                 }
                 else
                 {

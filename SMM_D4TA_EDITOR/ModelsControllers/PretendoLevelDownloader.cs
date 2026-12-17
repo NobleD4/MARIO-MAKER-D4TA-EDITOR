@@ -2,11 +2,14 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using static SMM_D4TA_EDITOR.FORM_SMM1_DownloadLevel;
 using static SMM_D4TA_EDITOR.SMM1FileFormats;
 
@@ -34,8 +37,8 @@ namespace SMM_D4TA_EDITOR
         public int subobjcount { get; set; }
         public int timelimit { get; set; }
         public int stars { get; set; }
-        public int first_clear_time { get; set; } //Individual search and not sure about what is this
-        public int best_clear_time { get; set; } //Individual search and not sure about what is this
+        public string first_clear_time { get; set; } //Individual search and not sure about what is this
+        public string best_clear_time { get; set; } //Individual search and not sure about what is this
         public int best_clear_score { get; set; } //Individual search, this is the WR
         public int attempts { get; set; }
         public int clears { get; set; }
@@ -63,13 +66,13 @@ namespace SMM_D4TA_EDITOR
         const string API_PretendoLevelDownloader = "https://smm.pretendo.zip/api/course/";
         const string API_PretendoLevelDownloaderPing = "https://smm.pretendo.zip/api/curcommit/";
         const string API_EndpointPretendoSearchLevels = "search/";
-        const string API_EndpointPretendoSearchRandom = "sort=random";
+        const string API_EndpointPretendoSearchRandom = "random";
         const string API_EndpointPretendoAsc = "-asc";
         const string API_EndpointPretendoDesc = "-desc";
-        const string API_EndpointPretendoUploadDate = "sort=upload";
-        const string API_EndpointPretendoAmountStars = "sort=star";
-        const string API_EndpointPretendoOverworldObjCount = "sort=obj";
-        const string API_EndpointPretendoSubworldObjCount = "sort=subobj";
+        const string API_EndpointPretendoUploadDate = "upload";
+        const string API_EndpointPretendoAmountStars = "star";
+        const string API_EndpointPretendoOverworldObjCount = "obj";
+        const string API_EndpointPretendoSubworldObjCount = "subobj";
 
         private HttpClient client;
         public CONTROLLER_PretendoLevelDownloader()
@@ -98,7 +101,7 @@ namespace SMM_D4TA_EDITOR
         {
             try
             {
-                HttpResponseMessage response = await client.GetAsync(API_PretendoLevelDownloader + API_EndpointPretendoSearchLevels + "0?" + API_EndpointPretendoSearchRandom);
+                HttpResponseMessage response = await client.GetAsync(API_PretendoLevelDownloader + API_EndpointPretendoSearchLevels + "0?sort=" + API_EndpointPretendoSearchRandom);
                 response.EnsureSuccessStatusCode();
 
                 string responseJson = await response.Content.ReadAsStringAsync();
@@ -118,7 +121,50 @@ namespace SMM_D4TA_EDITOR
             }
         }
 
-        public async Task DownloadLevelPretendo(ILevelDownloader level, string outputPath)
+        //hasSubworld & hasFirstClear could be true, false or ignore
+        //game could be all M1,M3,MW,WU at once, comma-separated
+        //Both autoscroll & subautoscroll could be 0,1,2,3 at once, comma-separated
+        public async Task<List<MODEL_PretendoLevelDownloader>> PRETENDO_GetLevels(string LvlTxtSearch, string OwnerTxtSearch, string PNIDtxtSearch,
+        string OwnerPIdTxtSearch, byte pageNUM, string uploadMin, string uploadMax, string starsMin, string starsMax, string clearsMin, string clearsMax,
+        string objMin, string objMax, string hasSubworld, string sortType, string ascOrDesc, string gameStyle, string scroll, string subScroll, string hasFirstClear)
+        {
+            try
+            {
+                HttpResponseMessage response = await client.GetAsync(API_PretendoLevelDownloader + API_EndpointPretendoSearchLevels + pageNUM +
+                "?seed=0&query=" + LvlTxtSearch + "&ownername=" + OwnerTxtSearch  + "&pnid=" + PNIDtxtSearch + "&ownerpid=" + OwnerPIdTxtSearch + "&uploadmin=" + uploadMin + "&uploadmax=" + uploadMax +
+                "&minstars=" + starsMin  + "&maxstars=" + starsMax + "&minclear=" + clearsMin + "&maxclear=" + clearsMax + "&minobj=" + objMin + "&maxobj=" + objMax +
+                "&hasSubworld=" + hasSubworld + "&sort=" + sortType + ascOrDesc + "&game=" + gameStyle + "&autoscroll=" + scroll + "&subautoscroll=" + subScroll + "&hasFirstClear=" + hasFirstClear);
+                response.EnsureSuccessStatusCode();
+
+                string responseJson = await response.Content.ReadAsStringAsync();
+
+                return JsonConvert.DeserializeObject<List<MODEL_PretendoLevelDownloader>>(responseJson);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        public async Task<List<MODEL_PretendoLevelDownloader>> PRETENDO_GetLevelByID(string IDtxtSearch)
+        {
+            try
+            {
+                HttpResponseMessage response = await client.GetAsync(API_PretendoLevelDownloader + IDtxtSearch);
+                response.EnsureSuccessStatusCode();
+
+                string responseJson = "[" + await response.Content.ReadAsStringAsync() + "]"; //Using the "[" & "]" brackets I can display the level because the json starts with "{"
+                
+                return JsonConvert.DeserializeObject<List<MODEL_PretendoLevelDownloader>>(responseJson);
+                
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        public async Task DownloadLevelPretendo(ILevelDownloader level, string outputPath, bool decompressZip)
         {
             string downloadUrl = $"https://smm.pretendo.zip/course/{level.LevelId}/download";
 
@@ -126,11 +172,33 @@ namespace SMM_D4TA_EDITOR
             {
                 response.EnsureSuccessStatusCode();
 
-                //3. Download Pretendo level
+                //1. Download Pretendo level
                 byte[] fileBytes = await response.Content.ReadAsByteArrayAsync();
 
-                //4. Save Pretendo level
+                //2. Save Pretendo level
                 File.WriteAllBytes(outputPath, fileBytes);
+
+                if (decompressZip) {
+                    //3. Create a new directory with the same name without extension
+                    string folderPath = Path.Combine(
+                        Path.GetDirectoryName(outputPath),
+                        Path.GetFileNameWithoutExtension(outputPath)
+                    );
+
+                    Directory.CreateDirectory(folderPath);
+
+                    //4. Unzip file
+                    ZipFile.ExtractToDirectory(outputPath, folderPath);
+
+                    //5. Create sound.bwv
+                    CreateSoundbwvFile(Path.Combine(folderPath, "sound.bwv"));
+
+                    //6. Delete original .zip
+                    File.Delete(outputPath);
+                }
+
+                string caption = LanguageManager.Get("FORM_LevelDownloader", "msgLvlDownloadedSuccess");
+                MessageBox.Show(caption);
             }
         }
     }
