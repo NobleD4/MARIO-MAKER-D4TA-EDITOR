@@ -300,14 +300,24 @@ namespace SMM_D4TA_EDITOR
                     ref NUMERIC_UploadReady
                 );
             }
-            else if (Path.GetExtension(currentFilePath) == ".bcd")
+            else if (Path.GetExtension(currentFilePath) == ".bcd" || tmpfileBytes.Length == 0x5C000)
             {
-                WriteSMM2Course(ref tmpfileBytes, ref NUMERIC_CourseTimer,
+                WriteSMM2Course(ref currentFilePath, ref tmpfileBytes, ref NUMERIC_CourseTimer,
                     ref NUMERIC_CourseYear, ref NUMERIC_CourseMonth, ref NUMERIC_CourseDay,
                     ref NUMERIC_CourseHour, ref NUMERIC_CourseMinute,
-                    ref NUMERIC_Physics_Settings
+                    ref NUMERIC_Physics_Settings,
+                    ref NUMERIC_ClearCheckAttempts,
+                    ref NUMERIC_ClearCheckTime,
+                    ref NUMERIC_GameVersion_ClearCheck,
+                    ref TB_Style_Settings,
+                    ref TB_CourseName,
+                    ref TB_CourseDescription
                 );
-                EncryptSMM2Course(ref tmpfileBytes);
+
+                EncryptSMM2Course(ref tmpfileBytes); //I sometimes comment this to see in Hex editor if behavior is intended
+                string caption = LanguageManager.Get("FORM_Main", "cdtFileSaveTitle");
+                string text = LanguageManager.Get("FORM_Main", "cdtFileSave");
+                MessageBox.Show(text + currentFilePath, caption, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
             UIstate(false);

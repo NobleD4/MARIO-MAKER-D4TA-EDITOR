@@ -641,25 +641,69 @@ namespace SMM_D4TA_EDITOR
             CourseDescription.Text = new string(charArray);
         }
 
-        static public void WriteSMM2Course(ref byte[] tmpfileBytes,
+        static public void WriteSMM2Course(ref string currentFilePath, ref byte[] tmpfileBytes,
             ref NumericUpDown CourseTimer,
             ref NumericUpDown CourseDateYear, ref NumericUpDown CourseDateMonth, ref NumericUpDown CourseDateDay,
             ref NumericUpDown CourseDateHour, ref NumericUpDown CourseDateMinute,
-            ref NumericUpDown CourseUpdatePhysics
+            ref NumericUpDown CourseUpdatePhysics,
+            ref NumericUpDown ClearCheckAttempts,
+            ref NumericUpDown ClearCheckTime,
+            ref NumericUpDown GameVersionClearCheck,
+            ref TextBox CourseStyleSettings,
+            ref TextBox CourseName,
+            ref TextBox CourseDescription
         )
         {
+            ushort NewCourseTimer = (ushort)CourseTimer.Value;
+            tmpfileBytes[SMM2CourseTimerOffset] = (byte)(NewCourseTimer & 0xFF);
+            tmpfileBytes[SMM2CourseTimerOffset + SMM2CourseTimerSize - 1] = (byte)(NewCourseTimer >> 8);
+
             ushort NewCourseDateYear = (ushort)CourseDateYear.Value;
-            tmpfileBytes[SMM2CourseYearOffset] = (byte)(NewCourseDateYear >> 8);
-            tmpfileBytes[SMM2CourseYearOffset + SMM2CourseYearSize - 1] = (byte)(NewCourseDateYear & 0xFF);
+            tmpfileBytes[SMM2CourseYearOffset] = (byte)(NewCourseDateYear & 0xFF);
+            tmpfileBytes[SMM2CourseYearOffset + SMM2CourseYearSize - 1] = (byte)(NewCourseDateYear >> 8);
 
             tmpfileBytes[SMM2CourseMonthOffset] = (byte)CourseDateMonth.Value;
             tmpfileBytes[SMM2CourseDayOffset] = (byte)CourseDateDay.Value;
             tmpfileBytes[SMM2CourseHourOffset] = (byte)CourseDateHour.Value;
             tmpfileBytes[SMM2CourseMinutetOffset] = (byte)CourseDateMinute.Value;
 
-            ushort NewCourseTimer = (ushort)CourseTimer.Value;
-            tmpfileBytes[SMM2CourseTimerOffset] = (byte)(NewCourseTimer >> 8);
-            tmpfileBytes[SMM2CourseTimerOffset + SMM2CourseTimerSize - 1] = (byte)(NewCourseTimer & 0xFF);
+            int NewClearCheckAttempts = (int)ClearCheckAttempts.Value;
+            tmpfileBytes[SMM2ClearCheckAttemptsOffset] = (byte)(NewClearCheckAttempts);
+            tmpfileBytes[SMM2ClearCheckAttemptsOffset + 1] = (byte)(NewClearCheckAttempts >> 8);
+            tmpfileBytes[SMM2ClearCheckAttemptsOffset + 2] = (byte)(NewClearCheckAttempts >> 16);
+            tmpfileBytes[SMM2ClearCheckAttemptsOffset + 3] = (byte)(NewClearCheckAttempts >> 24);
+
+            int NewClearCheckTime = (int)ClearCheckTime.Value;
+            tmpfileBytes[SMM2ClearCheckTimeOffset] = (byte)(NewClearCheckAttempts);
+            tmpfileBytes[SMM2ClearCheckTimeOffset + 1] = (byte)(NewClearCheckAttempts >> 8);
+            tmpfileBytes[SMM2ClearCheckTimeOffset + 2] = (byte)(NewClearCheckAttempts >> 16);
+            tmpfileBytes[SMM2ClearCheckTimeOffset + 3] = (byte)(NewClearCheckAttempts >> 24);
+
+            tmpfileBytes[SMM2GameVersionClearCheckOffset] = (byte)GameVersionClearCheck.Value;
+
+            byte[] styleBytes = Encoding.ASCII.GetBytes(CourseStyleSettings.Text);
+            tmpfileBytes[SMM2GameStyleOffset] = styleBytes[0];
+            tmpfileBytes[SMM2GameStyleOffset + 1] = styleBytes[1];
+
+            char[] charArray;
+
+            charArray = CourseName.Text.ToArray();
+            byte[] NewCourseNameBytes = new byte[SMM2CourseNameSize];
+            NewCourseNameBytes = Encoding.Unicode.GetBytes(charArray);
+            byte[] paddedNameBytes = new byte[SMM2CourseNameSize];
+            Array.Clear(paddedNameBytes, 0, SMM2CourseNameSize);
+            Array.Copy(NewCourseNameBytes, paddedNameBytes, NewCourseNameBytes.Length);
+            Array.Copy(paddedNameBytes, 0, tmpfileBytes, SMM2CourseNameOffset, SMM2CourseNameSize);
+
+            charArray = CourseDescription.Text.ToArray();
+            byte[] NewCourseDescriptionBytes = new byte[SMM2CourseDescriptionSize];
+            NewCourseDescriptionBytes = Encoding.Unicode.GetBytes(charArray);
+            byte[] paddedDescriptionBytes = new byte[SMM2CourseDescriptionSize];
+            Array.Clear(paddedDescriptionBytes, 0, SMM2CourseDescriptionSize);
+            Array.Copy(NewCourseDescriptionBytes, paddedDescriptionBytes, NewCourseDescriptionBytes.Length);
+            Array.Copy(paddedDescriptionBytes, 0, tmpfileBytes, SMM2CourseDescriptionOffset, SMM2CourseDescriptionSize);
+
+            File.WriteAllBytes(currentFilePath, tmpfileBytes);
         }
 
         public static string ConvertMillisecondsToMinutes(string milliseconds)
