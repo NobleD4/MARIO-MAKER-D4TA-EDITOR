@@ -255,6 +255,8 @@ namespace SMM_D4TA_EDITOR
                         ref NUMERIC_CourseYear, ref NUMERIC_CourseMonth, ref NUMERIC_CourseDay,
                         ref NUMERIC_CourseHour, ref NUMERIC_CourseMinute,
                         ref NUMERIC_Physics_Settings,
+                        ref CHECK_UploadReady,
+                        ref CHECK_CourseStatusRemoved,
                         ref NUMERIC_ClearCheckAttempts,
                         ref NUMERIC_ClearCheckTime,
                         ref TB_CourseIDsuffix1, ref TB_CourseIDsuffix2, ref TB_CourseIDsuffix3,
@@ -306,6 +308,7 @@ namespace SMM_D4TA_EDITOR
                     ref NUMERIC_CourseYear, ref NUMERIC_CourseMonth, ref NUMERIC_CourseDay,
                     ref NUMERIC_CourseHour, ref NUMERIC_CourseMinute,
                     ref NUMERIC_Physics_Settings,
+                    ref CHECK_CourseStatusRemoved,
                     ref NUMERIC_ClearCheckAttempts,
                     ref NUMERIC_ClearCheckTime,
                     ref NUMERIC_GameVersion_ClearCheck,
@@ -314,7 +317,9 @@ namespace SMM_D4TA_EDITOR
                     ref TB_CourseDescription
                 );
 
-                EncryptSMM2Course(ref tmpfileBytes); //I sometimes comment this to see in Hex editor if behavior is intended
+                if (CHECK_EncryptSMM2.Checked) { //I sometimes comment this to see in Hex editor if behavior is intended
+                    EncryptSMM2Course(ref tmpfileBytes); //Now with this debug check is not necessary to comment this
+                }
                 string caption = LanguageManager.Get("FORM_Main", "cdtFileSaveTitle");
                 string text = LanguageManager.Get("FORM_Main", "cdtFileSave");
                 MessageBox.Show(text + currentFilePath, caption, MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -370,6 +375,7 @@ namespace SMM_D4TA_EDITOR
             BUTTON_Cancel.Enabled = state;
             BUTTON_SaveFile.Enabled = state;
             BUTTON_CopyID.Enabled = state;
+            CHECK_EncryptSMM2.Enabled = state;
 
             if (state == false)
             {
@@ -754,6 +760,11 @@ namespace SMM_D4TA_EDITOR
         private void CHECK_CourseStatusRemoved_CheckedChanged(object sender, EventArgs e)
         {
             if (CHECK_CourseStatusRemoved.Checked == true) NUMERIC_CourseStatusRemoved.Value = 1;
+        }
+
+        private void CHECK_UploadReady_CheckedChanged(object sender, EventArgs e)
+        {
+            if (CHECK_UploadReady.Checked == true) NUMERIC_UploadReady.Value = 1;
         }
     }
 }

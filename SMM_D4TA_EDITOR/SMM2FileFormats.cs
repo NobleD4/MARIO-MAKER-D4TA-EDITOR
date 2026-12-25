@@ -86,6 +86,8 @@ namespace SMM_D4TA_EDITOR
         public const byte SMM2GameVersionClearCheckOffset = 0x30;
         public const byte SMM2GameVersionClearChekSize = 4;
 
+        public const byte SMM2Character_SFX_ID_Offset = 0xF0;
+
         public const byte SMM2GameStyleOffset = 0xF1;
         public const byte SMM2GameStyleSize = 2;
 
@@ -577,6 +579,8 @@ namespace SMM_D4TA_EDITOR
             ref NumericUpDown CourseDateYear, ref NumericUpDown CourseDateMonth, ref NumericUpDown CourseDateDay,
             ref NumericUpDown CourseDateHour, ref NumericUpDown CourseDateMinute,
             ref NumericUpDown CourseUpdatePhysics,
+            ref CheckBox UploadReady,
+            ref CheckBox CourseStatusRemoved, //To manipulate Bit 4 Management Flags
             ref NumericUpDown ClearCheckAttempts,
             ref NumericUpDown ClearCheckTime,
             ref TextBox CourseIDsuffix1, ref TextBox CourseIDsuffix2, ref TextBox CourseIDsuffix3,
@@ -609,6 +613,26 @@ namespace SMM_D4TA_EDITOR
             byte[] CourseDateMinuteByte = new byte[1];
             Array.Copy(tmpfileBytes, SMM2CourseMinutetOffset, CourseDateMinuteByte, 0, 1);
             CourseDateMinute.Value = CourseDateMinuteByte[0];
+
+            byte[] PhysicsFlagsBytes = new byte[SMM2GameVersionOffset];
+            Array.Copy(tmpfileBytes, SMM2GameVersionOffset, PhysicsFlagsBytes, 0, SMM2GameVersionSize);
+            int PhysicsFlags = (PhysicsFlagsBytes[3] << 24) | (PhysicsFlagsBytes[2] << 16) | (PhysicsFlagsBytes[1] << 8) | PhysicsFlagsBytes[0];
+
+            byte i = 0;
+            byte bitValue = 0;
+            for (i = 0; i < 32 && bitValue == 0; i++)
+            {
+                bitValue = ReadBit(PhysicsFlags, i);
+            }
+            CourseUpdatePhysics.Value = i - 1; //This does exactly what I want, but sometimes there are levels with some previous game version flags also turned on, stopping the for cycle
+            //Why are there levels with more than 1 game version flag on?
+
+            byte[] ManagementFlagsBytes = new byte[SMM2ManagementFlagsSize];
+            Array.Copy(tmpfileBytes, SMM2ManagementFlagsOffset, ManagementFlagsBytes, 0, SMM2ManagementFlagsSize);
+            int ManagementFlags = (ManagementFlagsBytes[3] << 24) | (ManagementFlagsBytes[2] << 16) | (ManagementFlagsBytes[1] << 8) | ManagementFlagsBytes[0];
+
+            UploadReady.Checked = Convert.ToBoolean(ReadBit(ManagementFlags, 1));
+            CourseStatusRemoved.Checked = Convert.ToBoolean(ReadBit(ManagementFlags, 4)); //Read Bit 4
 
             byte[] ClearCheckAttemptsBytes = new byte[SMM2ClearCheckAttemptsSize];
             Array.Copy(tmpfileBytes, SMM2ClearCheckAttemptsOffset, ClearCheckAttemptsBytes, 0, SMM2ClearCheckAttemptsSize);
@@ -646,6 +670,7 @@ namespace SMM_D4TA_EDITOR
             ref NumericUpDown CourseDateYear, ref NumericUpDown CourseDateMonth, ref NumericUpDown CourseDateDay,
             ref NumericUpDown CourseDateHour, ref NumericUpDown CourseDateMinute,
             ref NumericUpDown CourseUpdatePhysics,
+            ref CheckBox CourseStatusRemoved, //To manipulate Bit 4 Management Flags
             ref NumericUpDown ClearCheckAttempts,
             ref NumericUpDown ClearCheckTime,
             ref NumericUpDown GameVersionClearCheck,
@@ -667,6 +692,8 @@ namespace SMM_D4TA_EDITOR
             tmpfileBytes[SMM2CourseHourOffset] = (byte)CourseDateHour.Value;
             tmpfileBytes[SMM2CourseMinutetOffset] = (byte)CourseDateMinute.Value;
 
+            bool isCourseRemoved = CourseStatusRemoved.Checked;
+
             int NewClearCheckAttempts = (int)ClearCheckAttempts.Value;
             tmpfileBytes[SMM2ClearCheckAttemptsOffset] = (byte)(NewClearCheckAttempts);
             tmpfileBytes[SMM2ClearCheckAttemptsOffset + 1] = (byte)(NewClearCheckAttempts >> 8);
@@ -674,12 +701,12 @@ namespace SMM_D4TA_EDITOR
             tmpfileBytes[SMM2ClearCheckAttemptsOffset + 3] = (byte)(NewClearCheckAttempts >> 24);
 
             int NewClearCheckTime = (int)ClearCheckTime.Value;
-            tmpfileBytes[SMM2ClearCheckTimeOffset] = (byte)(NewClearCheckAttempts);
-            tmpfileBytes[SMM2ClearCheckTimeOffset + 1] = (byte)(NewClearCheckAttempts >> 8);
-            tmpfileBytes[SMM2ClearCheckTimeOffset + 2] = (byte)(NewClearCheckAttempts >> 16);
-            tmpfileBytes[SMM2ClearCheckTimeOffset + 3] = (byte)(NewClearCheckAttempts >> 24);
+            tmpfileBytes[SMM2ClearCheckTimeOffset] = (byte)(NewClearCheckTime);
+            tmpfileBytes[SMM2ClearCheckTimeOffset + 1] = (byte)(NewClearCheckTime >> 8);
+            tmpfileBytes[SMM2ClearCheckTimeOffset + 2] = (byte)(NewClearCheckTime >> 16);
+            tmpfileBytes[SMM2ClearCheckTimeOffset + 3] = (byte)(NewClearCheckTime >> 24);
 
-            tmpfileBytes[SMM2GameVersionClearCheckOffset] = (byte)GameVersionClearCheck.Value;
+            //tmpfileBytes[SMM2GameVersionClearCheckOffset] = (byte)GameVersionClearCheck.Value; //Idk what I'm doing here
 
             byte[] styleBytes = Encoding.ASCII.GetBytes(CourseStyleSettings.Text);
             tmpfileBytes[SMM2GameStyleOffset] = styleBytes[0];
@@ -704,6 +731,16 @@ namespace SMM_D4TA_EDITOR
             Array.Copy(paddedDescriptionBytes, 0, tmpfileBytes, SMM2CourseDescriptionOffset, SMM2CourseDescriptionSize);
 
             File.WriteAllBytes(currentFilePath, tmpfileBytes);
+        }
+
+        //Idk if C# or .NET Framework has already something to handle this
+        //But this is my reference https://youtu.be/z7wVUfnm7M0
+        public static int ToggleBit(int dword, byte n) {
+            return dword ^ (1 >> n);
+        }
+
+        public static byte ReadBit(int dword, byte n) {
+            return (byte)((dword >> n) & 1);
         }
 
         public static string ConvertMillisecondsToMinutes(string milliseconds)

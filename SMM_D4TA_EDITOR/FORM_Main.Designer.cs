@@ -125,6 +125,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.GROUPBOX_ClearCheckTime = new System.Windows.Forms.GroupBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.CHECK_EncryptSMM2 = new System.Windows.Forms.CheckBox();
             this.menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_CourseTimer)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_CourseMonth)).BeginInit();
@@ -295,7 +296,7 @@
             this.CHECK_UploadReady.TabIndex = 28;
             this.CHECK_UploadReady.Text = "<Upload ready>";
             this.CHECK_UploadReady.UseVisualStyleBackColor = true;
-            this.CHECK_UploadReady.Visible = false;
+            this.CHECK_UploadReady.CheckedChanged += new System.EventHandler(this.CHECK_UploadReady_CheckedChanged);
             // 
             // NUMERIC_CourseTimer
             // 
@@ -1108,7 +1109,6 @@
             this.NUMERIC_UploadReady.Name = "NUMERIC_UploadReady";
             this.NUMERIC_UploadReady.Size = new System.Drawing.Size(50, 20);
             this.NUMERIC_UploadReady.TabIndex = 81;
-            this.NUMERIC_UploadReady.Visible = false;
             this.NUMERIC_UploadReady.ValueChanged += new System.EventHandler(this.NUMERIC_UploadReady_ValueChanged);
             // 
             // label2
@@ -1156,11 +1156,25 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "<Datetime>";
             // 
+            // CHECK_EncryptSMM2
+            // 
+            this.CHECK_EncryptSMM2.AutoSize = true;
+            this.CHECK_EncryptSMM2.Checked = true;
+            this.CHECK_EncryptSMM2.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.CHECK_EncryptSMM2.Enabled = false;
+            this.CHECK_EncryptSMM2.Location = new System.Drawing.Point(479, 395);
+            this.CHECK_EncryptSMM2.Name = "CHECK_EncryptSMM2";
+            this.CHECK_EncryptSMM2.Size = new System.Drawing.Size(143, 17);
+            this.CHECK_EncryptSMM2.TabIndex = 85;
+            this.CHECK_EncryptSMM2.Text = "<Debug SMM2 Encrypt>";
+            this.CHECK_EncryptSMM2.UseVisualStyleBackColor = true;
+            // 
             // FORM_Main
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(634, 461);
+            this.Controls.Add(this.CHECK_EncryptSMM2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.GROUPBOX_ClearCheckTime);
             this.Controls.Add(this.NUMERIC_UploadReady);
@@ -1289,6 +1303,7 @@
             this.Controls.SetChildIndex(this.NUMERIC_UploadReady, 0);
             this.Controls.SetChildIndex(this.GROUPBOX_ClearCheckTime, 0);
             this.Controls.SetChildIndex(this.groupBox1, 0);
+            this.Controls.SetChildIndex(this.CHECK_EncryptSMM2, 0);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_CourseTimer)).EndInit();
@@ -1420,6 +1435,7 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.GroupBox GROUPBOX_ClearCheckTime;
         private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.CheckBox CHECK_EncryptSMM2;
     }
 }
 
