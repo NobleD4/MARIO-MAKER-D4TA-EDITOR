@@ -692,8 +692,18 @@ namespace SMM_D4TA_EDITOR
             tmpfileBytes[SMM2CourseHourOffset] = (byte)CourseDateHour.Value;
             tmpfileBytes[SMM2CourseMinutetOffset] = (byte)CourseDateMinute.Value;
 
-            bool isCourseRemoved = CourseStatusRemoved.Checked;
+            byte[] ManagementFlagsBytes = new byte[SMM2ManagementFlagsSize];
+            Array.Copy(tmpfileBytes, SMM2ManagementFlagsOffset, ManagementFlagsBytes, 0, SMM2ManagementFlagsSize);
+            int ManagementFlags = (ManagementFlagsBytes[3] << 24) | (ManagementFlagsBytes[2] << 16) | (ManagementFlagsBytes[1] << 8) | ManagementFlagsBytes[0];
 
+            ManagementFlags = SetClearBit(ManagementFlags, 1, CourseStatusRemoved.Checked);
+            ManagementFlags = SetClearBit(ManagementFlags, 4, CourseStatusRemoved.Checked);
+
+            tmpfileBytes[SMM2ManagementFlagsOffset] = (byte)(ManagementFlags);
+            tmpfileBytes[SMM2ManagementFlagsOffset + 1] = (byte)(ManagementFlags);
+            tmpfileBytes[SMM2ManagementFlagsOffset + 2] = (byte)(ManagementFlags);
+            tmpfileBytes[SMM2ManagementFlagsOffset + 3] = (byte)(ManagementFlags);
+            
             int NewClearCheckAttempts = (int)ClearCheckAttempts.Value;
             tmpfileBytes[SMM2ClearCheckAttemptsOffset] = (byte)(NewClearCheckAttempts);
             tmpfileBytes[SMM2ClearCheckAttemptsOffset + 1] = (byte)(NewClearCheckAttempts >> 8);
@@ -735,9 +745,14 @@ namespace SMM_D4TA_EDITOR
 
         //Idk if C# or .NET Framework has already something to handle this
         //But this is my reference https://youtu.be/z7wVUfnm7M0
-        public static int ToggleBit(int dword, byte n) {
-            return dword ^ (1 >> n);
-        }
+        public static int SetClearBit(int dword, byte n, bool isSet) {
+            if (isSet) return dword | (1 << n);
+            else return dword & ~(1 << n);
+        } //Set bit n to 1 or 0 depending on isSet
+
+        //public static int ToggleBit(int dword, byte n) {
+        //    return dword ^ (1 >> n);
+        //}
 
         public static byte ReadBit(int dword, byte n) {
             return (byte)((dword >> n) & 1);
