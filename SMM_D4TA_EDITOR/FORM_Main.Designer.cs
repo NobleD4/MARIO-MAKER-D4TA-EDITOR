@@ -126,6 +126,7 @@
             this.GROUPBOX_ClearCheckTime = new System.Windows.Forms.GroupBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.CHECK_EncryptSMM2 = new System.Windows.Forms.CheckBox();
+            this.NUMERIC_FullCourseID = new System.Windows.Forms.NumericUpDown();
             this.menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_CourseTimer)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_CourseMonth)).BeginInit();
@@ -151,6 +152,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_UploadReady)).BeginInit();
             this.GROUPBOX_ClearCheckTime.SuspendLayout();
             this.groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_FullCourseID)).BeginInit();
             this.SuspendLayout();
             // 
             // menuStrip1
@@ -296,6 +298,7 @@
             this.CHECK_UploadReady.TabIndex = 28;
             this.CHECK_UploadReady.Text = "<Upload ready>";
             this.CHECK_UploadReady.UseVisualStyleBackColor = true;
+            this.CHECK_UploadReady.Visible = false;
             this.CHECK_UploadReady.CheckedChanged += new System.EventHandler(this.CHECK_UploadReady_CheckedChanged);
             // 
             // NUMERIC_CourseTimer
@@ -691,7 +694,7 @@
             // BUTTON_CopyID
             // 
             this.BUTTON_CopyID.Enabled = false;
-            this.BUTTON_CopyID.Location = new System.Drawing.Point(413, 103);
+            this.BUTTON_CopyID.Location = new System.Drawing.Point(499, 104);
             this.BUTTON_CopyID.Name = "BUTTON_CopyID";
             this.BUTTON_CopyID.Size = new System.Drawing.Size(71, 23);
             this.BUTTON_CopyID.TabIndex = 7;
@@ -1109,6 +1112,7 @@
             this.NUMERIC_UploadReady.Name = "NUMERIC_UploadReady";
             this.NUMERIC_UploadReady.Size = new System.Drawing.Size(50, 20);
             this.NUMERIC_UploadReady.TabIndex = 81;
+            this.NUMERIC_UploadReady.Visible = false;
             this.NUMERIC_UploadReady.ValueChanged += new System.EventHandler(this.NUMERIC_UploadReady_ValueChanged);
             // 
             // label2
@@ -1162,18 +1166,38 @@
             this.CHECK_EncryptSMM2.Checked = true;
             this.CHECK_EncryptSMM2.CheckState = System.Windows.Forms.CheckState.Checked;
             this.CHECK_EncryptSMM2.Enabled = false;
-            this.CHECK_EncryptSMM2.Location = new System.Drawing.Point(479, 395);
+            this.CHECK_EncryptSMM2.Location = new System.Drawing.Point(471, 301);
             this.CHECK_EncryptSMM2.Name = "CHECK_EncryptSMM2";
             this.CHECK_EncryptSMM2.Size = new System.Drawing.Size(143, 17);
             this.CHECK_EncryptSMM2.TabIndex = 85;
             this.CHECK_EncryptSMM2.Text = "<Debug SMM2 Encrypt>";
             this.CHECK_EncryptSMM2.UseVisualStyleBackColor = true;
+            this.CHECK_EncryptSMM2.Visible = false;
+            // 
+            // NUMERIC_FullCourseID
+            // 
+            this.NUMERIC_FullCourseID.Enabled = false;
+            this.NUMERIC_FullCourseID.Increment = new decimal(new int[] {
+            1000,
+            0,
+            0,
+            0});
+            this.NUMERIC_FullCourseID.Location = new System.Drawing.Point(413, 105);
+            this.NUMERIC_FullCourseID.Maximum = new decimal(new int[] {
+            16777215,
+            0,
+            0,
+            0});
+            this.NUMERIC_FullCourseID.Name = "NUMERIC_FullCourseID";
+            this.NUMERIC_FullCourseID.Size = new System.Drawing.Size(80, 20);
+            this.NUMERIC_FullCourseID.TabIndex = 83;
             // 
             // FORM_Main
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(634, 461);
+            this.Controls.Add(this.NUMERIC_FullCourseID);
             this.Controls.Add(this.CHECK_EncryptSMM2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.GROUPBOX_ClearCheckTime);
@@ -1304,6 +1328,7 @@
             this.Controls.SetChildIndex(this.GROUPBOX_ClearCheckTime, 0);
             this.Controls.SetChildIndex(this.groupBox1, 0);
             this.Controls.SetChildIndex(this.CHECK_EncryptSMM2, 0);
+            this.Controls.SetChildIndex(this.NUMERIC_FullCourseID, 0);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_CourseTimer)).EndInit();
@@ -1332,6 +1357,7 @@
             this.GROUPBOX_ClearCheckTime.PerformLayout();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUMERIC_FullCourseID)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1436,6 +1462,7 @@
         private System.Windows.Forms.GroupBox GROUPBOX_ClearCheckTime;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.CheckBox CHECK_EncryptSMM2;
+        private System.Windows.Forms.NumericUpDown NUMERIC_FullCourseID;
     }
 }
 

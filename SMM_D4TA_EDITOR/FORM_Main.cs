@@ -19,6 +19,13 @@ namespace SMM_D4TA_EDITOR
 {
     public partial class FORM_Main : BaseForm
     {
+        private enum CourseFormat
+        {
+            None,
+            SMM1,
+            SMM2
+        }
+
         public FORM_Main()
         {
             InitializeComponent();
@@ -44,7 +51,7 @@ namespace SMM_D4TA_EDITOR
         {
             ComboBox_SelectMii.Items.Clear();
             ComboBox_SelectMii.Items.AddRange(LanguageManager.GetList("ComboBox_SelectMii").ToArray());
-            ComboBox_SelectMii.SelectedIndex = 0;
+            ComboBox_SelectMii.SelectedIndex = -1;
 
             MiiData_XML = new DataTable("MiiData");
             MiiData_XML.Columns.Add("SaveName");
@@ -235,7 +242,8 @@ namespace SMM_D4TA_EDITOR
                         ref LABEL_ClearCheckStatus,
                         ref NUMERIC_UploadReady
                     );
-                    UIstate(true);
+                    ComboBox_SelectMii.SelectedIndex = 0;
+                    UIState(CourseFormat.SMM1);
                 }
                 else if (Path.GetExtension(currentFilePath) == ".bcd" || tmpfileBytes.Length == 0x5C000)
                 {
@@ -265,7 +273,7 @@ namespace SMM_D4TA_EDITOR
                         ref TB_CourseName,
                         ref TB_CourseDescription
                     );
-                    UIstate(true);
+                    UIState(CourseFormat.SMM2);
                 }
                 else
                 {
@@ -276,7 +284,7 @@ namespace SMM_D4TA_EDITOR
 
         private void BUTTON_Cancel_Click(object sender, EventArgs e)
         {
-            UIstate(false);
+            UIState(CourseFormat.None);
         }
 
         private void BUTTON_SaveFile_Click(object sender, EventArgs e)
@@ -325,59 +333,41 @@ namespace SMM_D4TA_EDITOR
                 MessageBox.Show(text + currentFilePath, caption, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
-            UIstate(false);
+            UIState(CourseFormat.None);
         }
 
-        private void UIstate(bool state)
+        //My first time using Copilot in my entire life was for refactoring this function and looks pretty good
+        //Also added SetControlsEnabled and CourseFormat enum
+        private void UIState(CourseFormat format)
         {
-            TB_CourseName.Enabled = state;
-            TB_CourseDescription.Enabled = state;
-            TB_CourseCreator.Enabled = state;
-            TB_CourseIDprefix.Enabled = state;
-            TB_CourseIDsuffix1.Enabled = state;
-            TB_CourseIDsuffix2.Enabled = state;
-            TB_CourseIDsuffix3.Enabled = state;
-            NUMERIC_CountryCode.Enabled = state;
-            NUMERIC_CourseTimer.Enabled = state;
-            NUMERIC_Length.Enabled = state;
-            NUMERIC_CourseYear.Enabled = state;
-            NUMERIC_CourseMonth.Enabled = state;
-            NUMERIC_CourseDay.Enabled = state;
-            NUMERIC_CourseHour.Enabled = state;
-            NUMERIC_CourseMinute.Enabled = state;
-            NUMERIC_ClearCheckTime.Enabled = state;
-            NUMERIC_ClearCheckAttempts.Enabled = state;
-            CHECK_SetDateTimeNow.Enabled = state;
-            CHECK_UploadReady.Enabled = state;
-            NUMERIC_UploadReady.Enabled = state;
-            ComboBox_Physics_Settings.Enabled = state;
-            NUMERIC_Physics_Settings.Enabled = state;
-            ComboBox_GameVersion_ClearCheck.Enabled = state;
-            NUMERIC_GameVersion_ClearCheck.Enabled = state;
-            ComboBox_Style_Settings.Enabled = state;
-            TB_Style_Settings.Enabled = state;
-            ComboBox_Theme_Settings.Enabled = state;
-            NUMERIC_Theme_Settings.Enabled = state;
-            ComboBox_Scroll_Settings.Enabled = state;
-            NUMERIC_Scroll_Settings.Enabled = state;
-            ComboBox_OfficialCourse.Enabled = state;
-            NUMERIC_OfficialCourse.Enabled = state;
-            ComboBox_SelectMii.Enabled = state;
-            BUTTON_ExtractMii.Enabled = state;
-            BUTTON_TimerMinimum.Enabled = state;
-            BUTTON_TimerMaximum.Enabled = state;
-            CHECK_CourseStatusDownloaded.Enabled = state;
-            NUMERIC_CourseStatusDownloaded.Enabled = state;
-            CHECK_CourseStatusUploaded.Enabled = state;
-            NUMERIC_CourseStatusUploaded.Enabled = state;
-            CHECK_CourseStatusRemoved.Enabled = state;
-            NUMERIC_CourseStatusRemoved.Enabled = state;
-            BUTTON_Cancel.Enabled = state;
-            BUTTON_SaveFile.Enabled = state;
-            BUTTON_CopyID.Enabled = state;
-            CHECK_EncryptSMM2.Enabled = state;
+            bool hasCourse = format != CourseFormat.None;
 
-            if (state == false)
+            SetControlsEnabled(hasCourse,
+                TB_CourseName, TB_CourseIDsuffix1, TB_CourseIDsuffix2, TB_CourseIDsuffix3, NUMERIC_FullCourseID,
+                NUMERIC_CourseTimer, NUMERIC_CourseYear, NUMERIC_CourseMonth,
+                NUMERIC_CourseDay, NUMERIC_CourseHour, NUMERIC_CourseMinute,
+                CHECK_SetDateTimeNow, CHECK_UploadReady, NUMERIC_UploadReady,
+                ComboBox_Physics_Settings, NUMERIC_Physics_Settings,
+                ComboBox_Style_Settings, TB_Style_Settings,
+                CHECK_CourseStatusRemoved, NUMERIC_CourseStatusRemoved,
+                BUTTON_TimerMinimum, BUTTON_TimerMaximum, BUTTON_Cancel,
+                BUTTON_SaveFile, BUTTON_CopyID);
+
+            SetControlsEnabled(format == CourseFormat.SMM1,
+                TB_CourseIDprefix, TB_CourseCreator, NUMERIC_CountryCode,
+                NUMERIC_Length, ComboBox_Theme_Settings, NUMERIC_Theme_Settings,
+                ComboBox_Scroll_Settings, NUMERIC_Scroll_Settings,
+                ComboBox_OfficialCourse, NUMERIC_OfficialCourse,
+                ComboBox_SelectMii, BUTTON_ExtractMii,
+                CHECK_CourseStatusDownloaded, NUMERIC_CourseStatusDownloaded,
+                CHECK_CourseStatusUploaded, NUMERIC_CourseStatusUploaded);
+
+            SetControlsEnabled(format == CourseFormat.SMM2,
+                TB_CourseDescription, NUMERIC_ClearCheckTime,
+                NUMERIC_ClearCheckAttempts, ComboBox_GameVersion_ClearCheck,
+                NUMERIC_GameVersion_ClearCheck, CHECK_EncryptSMM2);
+
+            if (!hasCourse)
             {
                 currentFilePath = "";
                 TB_CourseName.Text = "";
@@ -406,21 +396,26 @@ namespace SMM_D4TA_EDITOR
                 NUMERIC_Theme_Settings.Value = 0;
                 NUMERIC_Scroll_Settings.Value = 0;
                 NUMERIC_OfficialCourse.Value = 0;
-                ComboBox_Physics_Settings.SelectedIndex = -1; //I don't have idea why this doesn't cleans the text, so I commented it //October 9th 2026: Finally fixed!
+                ComboBox_SelectMii.SelectedIndex = -1; //I don't have idea why this doesn't cleans the text, so I commented it
+                ComboBox_Physics_Settings.SelectedIndex = -1; //October 9th 2026: Finally fixed!
+                ComboBox_GameVersion_ClearCheck.SelectedIndex = -1; //December 27th 2026: Yeah, -1 is available for ComboBox and clens the text, it's the default value when you don't select any item
                 ComboBox_Style_Settings.SelectedIndex = -1;
                 ComboBox_Theme_Settings.SelectedIndex = -1;
                 ComboBox_Scroll_Settings.SelectedIndex = -1;
                 ComboBox_OfficialCourse.SelectedIndex = -1;
-                CHECK_SetDateTimeNow.Checked = state;
-                NUMERIC_CourseYear.Enabled = state;
-                NUMERIC_CourseMonth.Enabled = state;
-                NUMERIC_CourseDay.Enabled = state;
-                NUMERIC_CourseHour.Enabled = state;
-                NUMERIC_CourseMinute.Enabled = state;
-                CHECK_UploadReady.Checked = state;
-                CHECK_CourseStatusDownloaded.Checked = state;
-                CHECK_CourseStatusUploaded.Checked = state;
-                CHECK_CourseStatusRemoved.Checked = state;
+                CHECK_SetDateTimeNow.Checked = false;
+                CHECK_UploadReady.Checked = false;
+                CHECK_CourseStatusDownloaded.Checked = false;
+                CHECK_CourseStatusUploaded.Checked = false;
+                CHECK_CourseStatusRemoved.Checked = false;
+            }
+        }
+
+        private static void SetControlsEnabled(bool enabled, params Control[] controls)
+        {
+            foreach (Control control in controls)
+            {
+                control.Enabled = enabled;
             }
         }
 
@@ -560,7 +555,7 @@ namespace SMM_D4TA_EDITOR
 
         private void ComboBox_SelectMii_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (ComboBox_SelectMii.SelectedIndex != 0)
+            if (ComboBox_SelectMii.SelectedIndex != 0 && ComboBox_SelectMii.SelectedIndex != -1)
             {
                 MiiData_XML = new DataTable("MiiData");
                 MiiData_XML.Columns.Add("SaveName");
