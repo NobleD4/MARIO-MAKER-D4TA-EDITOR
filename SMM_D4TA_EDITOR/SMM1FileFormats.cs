@@ -70,7 +70,7 @@ namespace SMM_D4TA_EDITOR
             ref NumericUpDown CourseDateHour, ref NumericUpDown CourseDateMinute,
             ref CheckBox SetDateTimeNow,
             ref NumericUpDown CourseUpdatePhysics,
-            ref TextBox CourseIDprefix, ref TextBox CourseIDsuffix1, ref TextBox CourseIDsuffix2, ref TextBox CourseIDsuffix3,
+            ref TextBox CourseIDprefix, ref TextBox CourseIDsuffix1, ref TextBox CourseIDsuffix2, ref TextBox CourseIDsuffix3, ref NumericUpDown FullCourseID,
             ref TextBox CourseName, ref TextBox CourseStyleSettings,
             ref NumericUpDown CourseTheme, ref NumericUpDown CourseTimer, ref NumericUpDown CourseScroll,
             ref NumericUpDown CourseLength,
@@ -114,6 +114,8 @@ namespace SMM_D4TA_EDITOR
             Array.Reverse(CourseIDsuffixBytes);
             Array.Copy(CourseIDsuffixBytes, paddedBytes, CourseIDsuffixbytesLength);
             ulong CourseIDsuffix = BitConverter.ToUInt64(paddedBytes, 0);
+            FullCourseID.Value = CourseIDsuffix;
+
             string prefix = GenerateCourseIdPrefix(CourseIDsuffix);
             string CourseID = $"{prefix}{CourseIDsuffix:X12}";
 

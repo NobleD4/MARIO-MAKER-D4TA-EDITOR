@@ -1184,8 +1184,8 @@
             0});
             this.NUMERIC_FullCourseID.Location = new System.Drawing.Point(413, 105);
             this.NUMERIC_FullCourseID.Maximum = new decimal(new int[] {
-            16777215,
-            0,
+            -1,
+            -1,
             0,
             0});
             this.NUMERIC_FullCourseID.Name = "NUMERIC_FullCourseID";

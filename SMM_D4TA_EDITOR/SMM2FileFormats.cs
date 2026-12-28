@@ -580,10 +580,11 @@ namespace SMM_D4TA_EDITOR
             ref NumericUpDown CourseDateHour, ref NumericUpDown CourseDateMinute,
             ref NumericUpDown CourseUpdatePhysics,
             ref CheckBox UploadReady,
+            ref Label ClearCheckStatus,
             ref CheckBox CourseStatusRemoved, //To manipulate Bit 4 Management Flags
             ref NumericUpDown ClearCheckAttempts,
             ref NumericUpDown ClearCheckTime,
-            ref TextBox CourseIDsuffix1, ref TextBox CourseIDsuffix2, ref TextBox CourseIDsuffix3,
+            ref TextBox CourseIDsuffix1, ref TextBox CourseIDsuffix2, ref TextBox CourseIDsuffix3, ref NumericUpDown FullCourseID,
             ref ComboBox GameVersionClearCheck,
             ref TextBox CourseStyleSettings,
             ref TextBox CourseName,
@@ -630,8 +631,15 @@ namespace SMM_D4TA_EDITOR
             byte[] ManagementFlagsBytes = new byte[SMM2ManagementFlagsSize];
             Array.Copy(tmpfileBytes, SMM2ManagementFlagsOffset, ManagementFlagsBytes, 0, SMM2ManagementFlagsSize);
             int ManagementFlags = (ManagementFlagsBytes[3] << 24) | (ManagementFlagsBytes[2] << 16) | (ManagementFlagsBytes[1] << 8) | ManagementFlagsBytes[0];
+            
+            string clearCheckStatus0 = LanguageManager.Get("FORM_Main", "ClearCheckStatus0");
+            string clearCheckStatus1 = LanguageManager.Get("FORM_Main", "ClearCheckStatus1");
+            bool hasClearCheck = Convert.ToBoolean(ReadBit(ManagementFlags, 1));
+            UploadReady.Checked = hasClearCheck;
 
-            UploadReady.Checked = Convert.ToBoolean(ReadBit(ManagementFlags, 1));
+            if (hasClearCheck) ClearCheckStatus.Text = clearCheckStatus1;
+            else ClearCheckStatus.Text = clearCheckStatus0;
+
             CourseStatusRemoved.Checked = Convert.ToBoolean(ReadBit(ManagementFlags, 4)); //Read Bit 4
 
             byte[] ClearCheckAttemptsBytes = new byte[SMM2ClearCheckAttemptsSize];
@@ -641,6 +649,14 @@ namespace SMM_D4TA_EDITOR
             byte[] ClearCheckTimeBytes = new byte[SMM2ClearCheckTimeSize];
             Array.Copy(tmpfileBytes, SMM2ClearCheckTimeOffset, ClearCheckTimeBytes, 0, SMM2ClearCheckTimeSize);
             ClearCheckTime.Value = (ClearCheckTimeBytes[3] << 24) | (ClearCheckTimeBytes[2] << 16) | (ClearCheckTimeBytes[1] << 8) | ClearCheckTimeBytes[0];
+
+            //SMM2CourseIDoffset
+            byte[] SMM2CourseIDbytes = new byte[SMM2CourseIDoffset];
+            Array.Copy(tmpfileBytes, SMM2CourseIDoffset, SMM2CourseIDbytes, 0, SMM2CourseIDsize);
+            FullCourseID.Value = (SMM2CourseIDbytes[7] << 56) | (SMM2CourseIDbytes[6] << 48) |
+            (SMM2CourseIDbytes[5] << 40) | (SMM2CourseIDbytes[4] << 32) |
+            (SMM2CourseIDbytes[3] << 24) | (SMM2CourseIDbytes[2] << 16) |
+            (SMM2CourseIDbytes[1] << 8) | SMM2CourseIDbytes[0];
 
             byte[] EntryByte = new byte[SMM2GameVersionClearChekSize];
             Array.Copy(tmpfileBytes, SMM2GameVersionClearCheckOffset, EntryByte, 0, SMM2GameVersionClearChekSize);
@@ -739,8 +755,6 @@ namespace SMM_D4TA_EDITOR
             Array.Clear(paddedDescriptionBytes, 0, SMM2CourseDescriptionSize);
             Array.Copy(NewCourseDescriptionBytes, paddedDescriptionBytes, NewCourseDescriptionBytes.Length);
             Array.Copy(paddedDescriptionBytes, 0, tmpfileBytes, SMM2CourseDescriptionOffset, SMM2CourseDescriptionSize);
-
-            File.WriteAllBytes(currentFilePath, tmpfileBytes);
         }
 
         //Idk if C# or .NET Framework has already something to handle this
